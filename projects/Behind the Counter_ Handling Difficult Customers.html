@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Behind the Counter: Handling Difficult Customers</title>
+<style>
+:root{--bg:#e8eee9;--card:#fdfefc;--ink:#22201c;--muted:#5d625b;--acc:#2f4fa2;--accink:#fff;--line:#c9d3cb;--g:#1f6b3a;--gbg:#dff0e3;--y:#7a5c00;--ybg:#f6ecc6;--r:#9b2323;--rbg:#f8dedb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a16;--card:#1d2520;--ink:#eef1ec;--muted:#aab4ab;--acc:#8fa8f0;--accink:#10151f;--line:#34423a;--g:#7fd49a;--gbg:#1b3324;--y:#e8c963;--ybg:#352d10;--r:#f0a0a0;--rbg:#3a1c1c}}
+:root[data-theme="dark"]{--bg:#141a16;--card:#1d2520;--ink:#eef1ec;--muted:#aab4ab;--acc:#8fa8f0;--accink:#10151f;--line:#34423a;--g:#7fd49a;--gbg:#1b3324;--y:#e8c963;--ybg:#352d10;--r:#f0a0a0;--rbg:#3a1c1c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(1.9rem,5vw,2.7rem)}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+.hero svg{display:block;width:100%;height:auto;border-radius:14px 14px 0 0}
+.hero{padding:0;overflow:hidden}
+.hero .in{padding:22px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:62ch}
+.objs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.obj{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;font-size:.95rem}
+.obj b{display:block}
+.meta{color:var(--muted);font-size:.92rem;margin:6px 0 18px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:10px;padding:12px 20px;font-weight:600}
+.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt:disabled{cursor:default}
+.opt.sel{border-width:2.5px}
+.fb{border-radius:10px;padding:12px 14px;margin:12px 0}
+.r2{background:var(--gbg);color:var(--g)}.r1{background:var(--ybg);color:var(--y)}.r0{background:var(--rbg);color:var(--r)}
+.fb b{display:block}
+.fb span{color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:20px;padding:6px 14px}
+.tabs button[aria-selected="true"]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px;z-index:5}
+.ov.on{display:flex}
+.ov .card{max-width:620px;width:100%;margin-top:20px}
+.fine{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
+ul{padding-left:1.2em}li{margin:.3em 0}
+.hide{display:none}
+.score{font-family:Georgia,serif;font-size:2.4rem;margin:.2em 0}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+:root{--bgimg:linear-gradient(160deg,#1f7a86 0%,#2f4fa2 60%,#5b3f8f 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bgimg:linear-gradient(160deg,#0f3d44 0%,#1a2a5c 60%,#2d2150 100%)}}
+:root[data-theme="dark"]{--bgimg:linear-gradient(160deg,#0f3d44 0%,#1a2a5c 60%,#2d2150 100%)}
+body{background:var(--bgimg) fixed;min-height:100vh}
+.card{border:0;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+#play .card,#quiz .card,#end{border-top:8px solid #f2a541}
+.top strong{color:#fff}
+.bar{background:rgba(255,255,255,.3)}.bar i{background:#ffd166}
+.top .btn.alt{background:#fff;color:#2f4fa2;border-color:#fff}
+.obj:nth-child(1){border-left-color:#e86f5a}.obj:nth-child(2){border-left-color:#f2a541}.obj:nth-child(3){border-left-color:#3fb6c4}.obj:nth-child(4){border-left-color:#8a6fd1}
+.opt:hover:not(:disabled){background:var(--ybg)}
+
+#stage .card{border-top:8px solid #f2a541}
+.sc{display:block;width:100%;height:auto;margin:8px 0 12px}
+.meter{margin:0 0 12px;font-size:.9rem;color:var(--muted)}.meter div{height:14px;background:var(--line);border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;width:var(--t);animation:mv .9s ease-out}
+@keyframes mv{from{width:var(--f)}}
+.hot{background:var(--ybg);color:var(--y);border:1.5px dashed var(--y);border-radius:10px;padding:10px 14px;margin:4px 6px 4px 0;font-weight:600}
+.pop{animation:pop .45s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.shk{animation:shk .5s infinite}
+@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.pulse{animation:pl 1.2s infinite;transform-box:fill-box;transform-origin:center}.pulse.fast{animation-duration:.4s}
+@keyframes pl{50%{transform:scale(1.25);opacity:.5}}
+.wob{animation:wb 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wb{50%{transform:rotate(-3deg)}}
+.spin{animation:sp 6s linear infinite;transform-origin:70px 70px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.amb{animation:am 1.4s ease-out}
+@keyframes am{from{transform:translateX(160px)}}
+.lf{animation:lf .8s forwards}.rt{animation:rt .8s forwards}
+@keyframes lf{to{transform:translateX(-35px)}}@keyframes rt{to{transform:translateX(35px)}}
+.ch{display:block;width:100%;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:5px 0}.ch.cur{background:var(--ybg)}
+@media (prefers-reduced-motion:reduce){.pop,.shk,.pulse,.wob,.spin,.amb,.meter i{animation:none}.lf{animation:none;transform:translateX(-35px)}.rt{animation:none;transform:translateX(35px)}}
+
+.top{flex-wrap:wrap}
+.sw{position:relative;margin:-22px -22px 14px;overflow:hidden;border-radius:14px 14px 0 0}
+.sc{margin:0}
+.ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(0,0,0,.12)}
+.icard{background:var(--card);color:var(--ink);border-radius:14px;padding:18px 20px;max-width:360px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.icard h2{margin:0 0 .3em;font-size:1.5rem}.icard p{margin:.3em 0 .6em}
+@media (max-width:640px){.ic{position:static;background:none;padding:14px 16px 0}.icard{max-width:none;box-shadow:none;padding:0}}
+.spin{transform-origin:650px 90px}
+@keyframes lf{to{transform:translateX(-60px)}}@keyframes rt{to{transform:translateX(60px)}}
+.amb{animation:am 1.6s ease-out}
+@media (prefers-reduced-motion:reduce){.lf{transform:translateX(-60px)}.rt{transform:translateX(60px)}}
+</style></head>
+<body><main>
+
+<section id="home" class="card hero">
+<svg viewBox="0 0 760 300" role="img" aria-label="Illustration of two smiling baristas behind a coffee shop counter with a menu board and string lights">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a9c"/><stop offset="1" stop-color="#f4a261"/></linearGradient>
+<pattern id="tile" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="#2a8a92"/><path d="M0 .5h40M20 .5v12M0 12.5h40M0 12.5v12" stroke="#1f6f78" stroke-width="1.5" fill="none"/></pattern></defs>
+<rect width="760" height="300" fill="url(#tile)"/>
+<rect x="30" y="40" width="130" height="130" rx="6" fill="url(#sky)" stroke="#6a4a2c" stroke-width="8"/><path d="M95 40v130M30 105h130" stroke="#6a4a2c" stroke-width="5"/>
+<path d="M0 28Q190 78 380 34T760 28" stroke="#3a2a1d" stroke-width="2.5" fill="none"/><circle cx="60" cy="48" r="11" fill="#ffd166" opacity=".3"/><circle cx="60" cy="48" r="5" fill="#ffd166"/><circle cx="150" cy="58" r="11" fill="#ffd166" opacity=".3"/><circle cx="150" cy="58" r="5" fill="#ffd166"/><circle cx="240" cy="54" r="11" fill="#ffd166" opacity=".3"/><circle cx="240" cy="54" r="5" fill="#ffd166"/><circle cx="330" cy="42" r="11" fill="#ffd166" opacity=".3"/><circle cx="330" cy="42" r="5" fill="#ffd166"/><circle cx="420" cy="42" r="11" fill="#ffd166" opacity=".3"/><circle cx="420" cy="42" r="5" fill="#ffd166"/><circle cx="510" cy="54" r="11" fill="#ffd166" opacity=".3"/><circle cx="510" cy="54" r="5" fill="#ffd166"/><circle cx="600" cy="58" r="11" fill="#ffd166" opacity=".3"/><circle cx="600" cy="58" r="5" fill="#ffd166"/><circle cx="690" cy="48" r="11" fill="#ffd166" opacity=".3"/><circle cx="690" cy="48" r="5" fill="#ffd166"/>
+<rect x="225" y="66" width="310" height="104" rx="8" fill="#1f2d27" stroke="#a8743c" stroke-width="7"/>
+<text x="380" y="92" text-anchor="middle" fill="#f6ecd6" font-family="Georgia,serif" font-size="20" font-weight="700">Maple Lane Coffee</text>
+<g fill="#f0e6cf" font-family="Georgia,serif" font-size="14"><text x="250" y="114">Drip coffee</text><text x="510" y="114" text-anchor="end">3.25</text><text x="250" y="132">Oat milk latte</text><text x="510" y="132" text-anchor="end">5.50</text><text x="250" y="150">Cold brew</text><text x="510" y="150" text-anchor="end">4.75</text></g>
+<text x="380" y="165" text-anchor="middle" fill="#ffd166" font-family="Georgia,serif" font-size="11">Open until 8 PM</text>
+<rect x="225" y="200" width="310" height="6" fill="#6a4a2c"/><rect x="235" y="178" width="24" height="22" rx="4" fill="#e86f5a"/><path d="M259 184 q9 0 0 10" stroke="#e86f5a" stroke-width="3" fill="none"/><rect x="277" y="178" width="24" height="22" rx="4" fill="#f2c14e"/><path d="M301 184 q9 0 0 10" stroke="#f2c14e" stroke-width="3" fill="none"/><rect x="319" y="178" width="24" height="22" rx="4" fill="#4a7bd8"/><path d="M343 184 q9 0 0 10" stroke="#4a7bd8" stroke-width="3" fill="none"/><rect x="361" y="178" width="24" height="22" rx="4" fill="#6bbf8a"/><path d="M385 184 q9 0 0 10" stroke="#6bbf8a" stroke-width="3" fill="none"/><rect x="403" y="178" width="24" height="22" rx="4" fill="#f08fb0"/><path d="M427 184 q9 0 0 10" stroke="#f08fb0" stroke-width="3" fill="none"/><rect x="445" y="178" width="24" height="22" rx="4" fill="#8a6fd1"/><path d="M469 184 q9 0 0 10" stroke="#8a6fd1" stroke-width="3" fill="none"/><rect x="487" y="178" width="24" height="22" rx="4" fill="#3fb6c4"/><path d="M511 184 q9 0 0 10" stroke="#3fb6c4" stroke-width="3" fill="none"/>
+<path d="M34 246 v-28 q0-42 66-42 q66 0 66 42 v28z" fill="#2f4fa2"/><rect x="91" y="160" width="18" height="24" fill="#8d5a3b"/><path d="M66 198 h68 v48 h-68z" fill="#f4e7cf"/><path d="M74 182 L66 202 M126 182 L134 202" stroke="#f4e7cf" stroke-width="7" stroke-linecap="round"/><rect x="110" y="208" width="24" height="12" rx="3" fill="#fff" stroke="#8a5a34" stroke-width="1.5"/><rect x="115" y="213" width="14" height="2.5" rx="1" fill="#8a5a34"/><circle cx="66" cy="140" r="7" fill="#8d5a3b"/><circle cx="134" cy="140" r="7" fill="#8d5a3b"/><circle cx="100" cy="96" r="17" fill="#2a1a12"/><circle cx="100" cy="138" r="34" fill="#8d5a3b"/><path d="M64 134 q0-46 36-46 q36 0 36 46 q-12-24-36-24 q-24 0-36 24z" fill="#2a1a12"/><path d="M81 140 q7-9 14 0 M105 140 q7-9 14 0" stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="78" cy="152" r="6" fill="#e8756f" opacity=".6"/><circle cx="122" cy="152" r="6" fill="#e8756f" opacity=".6"/><path d="M90 153 q10 12 20 0z" fill="#a33636"/>
+<path d="M594 246 v-28 q0-42 66-42 q66 0 66 42 v28z" fill="#2f4fa2"/><rect x="651" y="160" width="18" height="24" fill="#e3b48c"/><path d="M626 198 h68 v48 h-68z" fill="#f4e7cf"/><path d="M634 182 L626 202 M686 182 L694 202" stroke="#f4e7cf" stroke-width="7" stroke-linecap="round"/><rect x="670" y="208" width="24" height="12" rx="3" fill="#fff" stroke="#8a5a34" stroke-width="1.5"/><rect x="675" y="213" width="14" height="2.5" rx="1" fill="#8a5a34"/><circle cx="626" cy="140" r="7" fill="#e3b48c"/><circle cx="694" cy="140" r="7" fill="#e3b48c"/><circle cx="660" cy="138" r="34" fill="#e3b48c"/><path d="M624 130 q-2-44 36-44 q38 0 36 44 q-8-22-30-26 q-22 6-42 26z" fill="#4a2e1c"/><path d="M641 140 q7-9 14 0 M665 140 q7-9 14 0" stroke="#2a1a12" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="648" cy="138" r="12" fill="none" stroke="#222" stroke-width="3"/><circle cx="672" cy="138" r="12" fill="none" stroke="#222" stroke-width="3"/><path d="M660 138 h0" stroke="#222" stroke-width="3"/><circle cx="638" cy="152" r="6" fill="#e8756f" opacity=".6"/><circle cx="682" cy="152" r="6" fill="#e8756f" opacity=".6"/><path d="M650 153 q10 12 20 0z" fill="#a33636"/>
+<g fill="#fff" stroke="#f2a541" stroke-width="3"><path d="M318 220h46l-6 28h-34z"/><path d="M396 220h46l-6 28h-34z"/></g>
+<path d="M332 212q6-10 0-18M350 212q6-10 0-18M410 212q6-10 0-18M428 212q6-10 0-18" stroke="#f6ecd6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="0" y="246" width="760" height="54" fill="#8a5a34"/><rect x="0" y="246" width="760" height="12" fill="#c28b55"/>
+<g fill="none" stroke="#6a4a2c" stroke-width="3"><rect x="20" y="268" width="150" height="26" rx="3"/><rect x="190" y="268" width="150" height="26" rx="3"/><rect x="360" y="268" width="150" height="26" rx="3"/><rect x="530" y="268" width="150" height="26" rx="3"/></g>
+</svg>
+<div class="in">
+<p class="meta">Interactive training, about 20 minutes</p>
+<h1>Behind the Counter: Handling Difficult Customers</h1>
+<p class="lead">Work a busy Saturday shift at Maple Lane Coffee. Customers will be upset, ask for things you can’t give, and sometimes need more help than a latte. Choose how to respond and get feedback on every decision.</p>
+<div class="objs">
+<div class="obj"><b>Recognize</b>escalation, allergy risks, and signs someone needs medical help</div>
+<div class="obj"><b>De-escalate</b>an upset customer calmly while keeping the line moving</div>
+<div class="obj"><b>Decline</b>requests outside policy without bargaining</div>
+<div class="obj"><b>Escalate</b>to your manager or 911 at the right moment</div>
+</div>
+<p class="meta">14 chapters: 6 scenarios, 5 field guides, and an 8-question knowledge check</p>
+<button class="btn" id="start">Start your shift</button> <button class="btn alt hide" id="resume">Resume</button>
+<p class="fine">General training practice. It does not replace your employer’s policies or official first aid and food handler training. Maple Lane Coffee is a fictional business; follow your workplace’s policies and your manager’s direction.</p>
+</div></section>
+
+<section id="stage" class="hide">
+<div class="top"><strong id="ctx"></strong><span><button class="btn alt" id="map">Chapters</button> <button class="btn alt" id="rst">Start over</button></span></div>
+<div class="bar"><i id="pbar"></i></div>
+<div class="card"><h2 id="ttl"></h2><div id="scene"></div><p id="body"></p><p id="hint" class="meta"></p><div id="clue"></div><div id="opts"></div><div id="fbk"></div><button class="btn" id="next">Continue</button></div>
+</section>
+<section id="end" class="card hide"><h2>Shift complete</h2><p>Scenario decisions</p><div class="score" id="s1"></div><p>Knowledge check</p><div class="score" id="s2"></div><ul id="take"></ul><button class="btn" id="again">Start over</button></section>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Chapters"><div class="card"><div class="top"><h2 style="margin:0">Chapters</h2><button class="btn alt" id="close">Close</button></div><div id="gbody"></div></div></div>
+</main>
+<script>
+const SC={
+s1:{o:"De-escalate",t:`Saturday rush. A customer whose mobile order has been waiting 12 minutes says loudly, “This is ridiculous. Do you even know what you’re doing?” Several people are watching.`,
+ch:[{t:`“Everyone’s waiting, sir. Please be patient.”`,r:0,n:"s1b",f:`This dismisses his frustration and treats him as one of the crowd. It usually makes the volume go up.`},
+{t:`“I’m sorry about the wait. Let me check on your order right now.” Then look it up and give an honest time.`,r:2,f:`You acknowledged the problem, took ownership, and offered a concrete next step. That is the core of calm de-escalation.`},
+{t:`Make his drink first and hand it over without saying anything.`,r:1,f:`Fixing the problem helps, but silence leaves him unacknowledged. A short apology costs nothing and makes the fix land better.`}]},
+s1b:{o:"De-escalate, follow-up",t:`He steps closer and raises his voice again: “Don’t tell me to be patient!”`,
+ch:[{t:`Match his tone: “Sir, I’m doing my best, and you’re being rude.”`,r:0,f:`Arguing escalates the conflict and puts you in the middle of it.`},
+{t:`Lower your voice and slow down: “You’re right to be frustrated. I’m sorry. I’ll find your order now, and I can get my manager if you’d like.”`,r:2,f:`A calm, quiet voice plus an apology and an option to involve your manager gives him a way to settle down.`},
+{t:`Hand the order to a coworker and walk to the back.`,r:1,f:`Stepping away avoids a fight, but he is still unacknowledged and your coworker inherits the problem. Let your team know what’s happening.`}]},
+s2:{o:"Recognize",t:`A customer says her son has a severe nut allergy and asks, “Is the banana bread nut-free?” You aren’t sure what’s in it.`,
+ch:[{t:`“I think it’s fine. I’ve never seen nuts in it.”`,r:0,f:`Never guess about allergens. A wrong answer can cause a serious reaction.`},
+{t:`“I can’t confirm that, and I don’t want to guess. Let me check the ingredient information or ask my manager.”`,r:2,f:`Honest and safe. Check the labeled ingredients or ask someone who knows, and mention shared equipment if your shop has it.`},
+{t:`“Our bakery isn’t allergen-free, so probably skip it.”`,r:1,f:`Cautious, but you skipped the chance to check. Give her the real information and let her decide.`}]},
+s3:{o:"Decline",t:`A customer drank most of her latte, then asks for a full refund and a free drink because it was “too bitter.” Shop policy: any drink can be remade free; refunds on mostly finished drinks need manager approval.`,
+ch:[{t:`“Sure, here’s a free drink on me.”`,r:0,f:`Giving in breaks policy and sets a precedent. It also teaches customers that pushing works.`},
+{t:`“I’m sorry it wasn’t what you wanted. I can’t approve a refund on my own, but I can remake it any way you like or ask my manager to review it.”`,r:2,f:`Empathy, a clear limit, and options. You declined without bargaining and kept the relationship.`},
+{t:`“I can remake it. That’s all I can do.”`,r:1,f:`You stayed within policy, but you left out the manager option. A little warmth and an alternative would help.`}]},
+s4:{o:"Escalate",t:`Two customers argue near the door. One shouts, “Say that again and you’ll regret it,” and steps toward the other.`,
+ch:[{t:`Step between them and tell him to calm down.`,r:0,f:`Physically intervening puts you at risk. Leave hands-on conflict to trained responders.`},
+{t:`Alert your manager right away, keep other customers and staff clear, and call 911 if he threatens harm, shows a weapon, or turns physical.`,r:2,f:`You prioritized safety and used your escalation path. A threat is the point to bring in your manager or 911.`},
+{t:`Ask him politely from behind the counter to take it outside.`,r:1,f:`Reasonable first instinct for a mild dispute, but this has already included a threat. Involve your manager now.`}]},
+s5:{o:"Recognize",t:`A regular leans on the counter. His speech is slurred, one side of his face looks droopy, and he seems confused about what he ordered.`,
+ch:[{t:`Assume he’s tired. Offer water and let him rest at a table.`,r:0,f:`These can be signs of a stroke, and minutes matter. Don’t assume the cause.`},
+{t:`Call 911 now, tell your manager, note when you first noticed the symptoms, and stay with him.`,r:2,f:`Right call. Report what you see, don’t diagnose, and stay with him until help arrives.`},
+{t:`Ask if he’s okay and wait a few minutes to see if it passes.`,r:1,f:`Checking in is good, but waiting costs time. With these signs, call first.`}]}
+};
+const SEQ=["s1","s2","s3","s4","s5"];
+const Q=[
+{q:`What should you do first with an upset customer?`,o:[`Explain the policy`,`Listen and acknowledge the problem`,`Ask them to lower their voice`,`Call the manager`],a:1,e:`Acknowledging first lowers the temperature so solutions can be heard.`},
+{q:`You’re not sure whether a pastry contains nuts. A customer asks. What do you say?`,o:[`“Probably not.”`,`“I can’t confirm that. Let me check the ingredients or ask my manager.”`,`Nothing, and wait for them to leave`,`“It’s fine, everyone eats it.”`],a:1,e:`Never guess about allergens. Check, or find someone who knows.`},
+{q:`Which situation calls for 911 right away?`,o:[`A customer complaining about price`,`A customer who threatens someone and moves toward them`,`A long line`,`A refund request`],a:1,e:`Threats or violence are a safety issue, not a service issue.`},
+{q:`What is the best way to decline a request outside policy?`,o:[`Give in once to avoid conflict`,`Say “no” and turn away`,`Show empathy, state the limit clearly, and offer what you can do`,`Argue the policy until they agree`],a:2,e:`Empathy, a clear limit, and an alternative keeps it firm and kind.`},
+{q:`A customer suddenly slurs words, has facial droop, and seems confused. What now?`,o:[`Call 911 and stay with them`,`Give them a coffee`,`Wait to see if it passes`,`Ask them to leave`],a:0,e:`These can be signs of a stroke. Report symptoms and call 911 right away.`}];
+const G={
+"Calm response":`<h3>Calm response steps</h3><ul><li><b>Listen.</b> Let the customer finish without interrupting.</li><li><b>Acknowledge.</b> “I can see why that’s frustrating.”</li><li><b>Apologize for the experience.</b> You don’t have to accept blame to be sorry it happened.</li><li><b>Solve or offer options.</b> Give a real next step and an honest timeline.</li><li><b>Check in.</b> “Does that work for you?”</li></ul><p>Keep your voice lower and slower than theirs.</p>`,
+"Saying no":`<h3>Declining without bargaining</h3><ul><li><b>Empathy:</b> “I’m sorry that wasn’t what you hoped for.”</li><li><b>Limit:</b> “I’m not able to do that.”</li><li><b>Options:</b> “Here’s what I can do.”</li><li>Repeat the same answer calmly if pushed. Don’t add new reasons or new offers.</li><li>If they keep pressing, bring in your manager.</li></ul>`,
+"Manager or 911":`<h3>When to escalate</h3><p><b>Get your manager when:</b> a customer stays hostile after you’ve tried to help, asks for something only a manager can approve, or you feel unsure or unsafe.</p><p><b>Call 911 when:</b> there is a threat, a weapon, violence, or a possible medical emergency such as trouble breathing, sudden confusion, slurred speech, facial droop, or loss of consciousness.</p><p>Don’t physically intervene. Keep others at a safe distance and report what you saw.</p>`};
+SC.s5.t=`A regular leans on the counter and says he feels “off.” Something doesn’t seem right.`;
+SC.s6={o:"Decline",t:`It’s 8:10 PM, ten minutes after closing. A customer is still at a table with her laptop. She waves you over: “Can I get one more latte? I’m almost done.”`,ch:[
+{t:`“Sure, one more. Take your time.”`,r:0,f:`Staying open for one person is unfair to your team and breaks closing rules. It also invites the next request.`},
+{t:`“I’m sorry, we’re closed and I can’t make another drink. We open at 7 tomorrow. Could you start packing up so I can lock up?”`,r:2,f:`Friendly, clear, and specific. You gave the limit, an alternative, and the next step.`},
+{t:`Turn off the music and lights without saying anything.`,r:1,f:`Hints can work, but silent signals feel rude and confusing. Say it kindly and directly.`}]};
+SC.s2.hot=[["Open the ingredient binder",`The binder lists wheat, eggs, and bananas. A note says: “Baked in a kitchen that also handles tree nuts.”`],["Listen to the customer",`She says her son’s allergy is severe and asks you to be sure.`]];
+SC.s3.hot=[["Check the cup",`The cup is about 80% finished.`],["Read the policy card",`Any drink can be remade free. Refunds on mostly finished drinks need manager approval.`]];
+SC.s5.hot=[["Check his face",`One side of his face is drooping.`],["Check his arm",`He can’t lift his left arm.`],["Listen to his speech",`His words are slurred and he seems confused.`]];
+SC.s6.hot=[["Check the closing list",`8:00 shop closes. Count the register, wipe tables, lock the door. The shop reopens at 7 AM.`]];
+Q.push({q:`A customer keeps pushing after you’ve declined. What works best?`,o:[`Offer a new exception each time`,`Calmly repeat the same answer and bring in your manager if needed`,`Raise your voice`,`Ignore them`],a:1,e:`Staying consistent avoids bargaining. Bring in your manager if they keep pressing.`},
+{q:`Which are warning signs of a possible stroke?`,o:[`Facial droop, arm weakness, or slurred speech`,`Asking for extra foam`,`A long order`,`Checking a phone`],a:0,e:`Face, arm, and speech changes are classic warning signs. Call 911 right away.`},
+{q:`It’s past closing and a customer asks for one more drink. Best response?`,o:[`Make it to avoid conflict`,`Kindly say you’re closed, say when you reopen, and ask them to pack up`,`Turn off the lights silently`,`Tell them to leave immediately`],a:1,e:`Kind, clear, and specific works best.`});
+G["Allergens"]=`<h3>Allergen basics</h3><ul><li>Never guess. If you’re unsure, say so.</li><li>Check the ingredient information or ask your manager.</li><li>Mention shared kitchens or equipment when you know about them.</li><li>If someone has a reaction (trouble breathing, swelling, hives), call 911 and tell your manager.</li></ul>`;
+G["Medical signs"]=`<h3>Spotting a medical emergency</h3><ul><li><b>Face:</b> one side droops.</li><li><b>Arm:</b> one arm is weak or drifts down.</li><li><b>Speech:</b> slurred or confused.</li><li><b>Time:</b> call 911 right away and note when symptoms began.</li></ul><p>Also call for trouble breathing, chest pain, seizures, or loss of consciousness. Don’t diagnose. Stay with the person.</p>`;
+const CH=[["home","Welcome"],["s1","The long wait"],["g","Calm response"],["s2","The allergy question"],["g","Allergens"],["s3","The refund request"],["g","Saying no"],["s4","Trouble at the door"],["g","Manager or 911"],["s5","A regular in trouble"],["g","Medical signs"],["s6","After closing"],["quiz","Knowledge check"],["end","Shift summary"]];
+const $=i=>document.getElementById(i);
+let ci=0,sid,st,qi,gr={},qr={};
+function show(id){["home","stage","end"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
+Object.entries({s1:["A customer’s mobile order is taking too long. Acknowledge the problem and calm things down.","How do you respond?"],s1b:["","How do you respond now?"],s2:["A parent asks about allergens. Learn why you never guess.","What do you tell her?"],s3:["A customer wants a refund and a free drink. Decline without bargaining.","What do you say?"],s4:["An argument turns threatening. Protect safety and know when to escalate.","What do you do?"],s5:["A regular doesn’t look right. Recognize a possible medical emergency.","What do you do first?"],s6:["It’s past closing. Hold the line kindly.","What do you say?"]}).forEach(([k,v])=>{SC[k].i=v[0];SC[k].q=v[1]});
+const SN=[1,3,5,7,9,11];
+const lights=[[60,48],[150,58],[240,54],[330,42],[420,42],[510,54],[600,58],[690,48]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#ffd166" opacity=".3"/><circle cx="${x}" cy="${y}" r="5" fill="#ffd166"/>`).join("");
+const mugs=["#e86f5a","#f2c14e","#4a7bd8","#6bbf8a","#f08fb0","#8a6fd1","#3fb6c4"].map((c,i)=>`<rect x="${235+i*42}" y="178" width="24" height="22" rx="4" fill="${c}"/><path d="M${259+i*42} 184q9 0 0 10" stroke="${c}" stroke-width="3" fill="none"/>`).join("");
+const BG=`<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a9c"/><stop offset="1" stop-color="#f4a261"/></linearGradient><pattern id="tile2" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="#2a8a92"/><path d="M0 .5h40M20 .5v12M0 12.5h40M0 12.5v12" stroke="#1f6f78" stroke-width="1.5" fill="none"/></pattern></defs><rect width="760" height="300" fill="url(#tile2)"/><rect x="30" y="40" width="130" height="130" rx="6" fill="url(#sky2)" stroke="#6a4a2c" stroke-width="8"/><path d="M95 40v130M30 105h130" stroke="#6a4a2c" stroke-width="5"/><path d="M0 28Q190 78 380 34T760 28" stroke="#3a2a1d" stroke-width="2.5" fill="none"/>${lights}<rect x="225" y="66" width="310" height="104" rx="8" fill="#1f2d27" stroke="#a8743c" stroke-width="7"/><text x="380" y="92" text-anchor="middle" fill="#f6ecd6" font-family="Georgia,serif" font-size="20" font-weight="700">Maple Lane Coffee</text><g fill="#f0e6cf" font-family="Georgia,serif" font-size="14"><text x="250" y="114">Drip coffee</text><text x="510" y="114" text-anchor="end">3.25</text><text x="250" y="132">Oat milk latte</text><text x="510" y="132" text-anchor="end">5.50</text><text x="250" y="150">Cold brew</text><text x="510" y="150" text-anchor="end">4.75</text></g><rect x="225" y="200" width="310" height="6" fill="#6a4a2c"/>${mugs}`;
+const FG=`<rect y="246" width="760" height="54" fill="#8a5a34"/><rect y="246" width="760" height="12" fill="#c28b55"/><g fill="none" stroke="#6a4a2c" stroke-width="3"><rect x="20" y="268" width="150" height="26" rx="3"/><rect x="190" y="268" width="150" height="26" rx="3"/><rect x="360" y="268" width="150" height="26" rx="3"/><rect x="530" y="268" width="150" height="26" rx="3"/></g>`;
+const P=(cx,sk,hr,st,m,sh,gl)=>{const L=a=>`<path d="${a}" stroke="#2a1a12" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+const e=m=="calm"?L(`M${cx-19} 140q7-9 14 0M${cx+5} 140q7-9 14 0`):`<circle cx="${cx-12}" cy="138" r="3.4" fill="#2a1a12"/><circle cx="${cx+12}" cy="138" r="3.4" fill="#2a1a12"/>`+(m=="angry"?L(`M${cx-21} 126l17 7M${cx+21} 126l-17 7`):m=="worry"?L(`M${cx-21} 131l17-7M${cx+21} 131l-17-7`):"");
+const mo={angry:`M${cx-10} 158q10-9 20 0`,neutral:`M${cx-9} 156h18`,calm:`M${cx-11} 151q11 13 22 0`,worry:`M${cx-9} 158q9-7 18 0`,droop:`M${cx-10} 157q5 5 10 0q6-8 10-3`}[m];
+return `<path d="M${cx-66} 246v-28q0-42 66-42q66 0 66 42v28z" fill="${sh}"/><path d="M${cx-14} 178l14 18l14-18z" fill="#fff" opacity=".85"/><rect x="${cx-9}" y="160" width="18" height="24" fill="${sk}"/><circle cx="${cx-34}" cy="140" r="7" fill="${sk}"/><circle cx="${cx+34}" cy="140" r="7" fill="${sk}"/>${st=="bun"?`<circle cx="${cx}" cy="96" r="17" fill="${hr}"/>`:""}<circle cx="${cx}" cy="138" r="34" fill="${sk}"/>${st=="bun"?`<path d="M${cx-36} 134q0-46 36-46q36 0 36 46q-12-24-36-24q-24 0-36 24z" fill="${hr}"/>`:`<path d="M${cx-36} 130q-2-44 36-44q38 0 36 44q-8-22-30-26q-22 6-42 26z" fill="${hr}"/>`}${e}${gl?`<circle cx="${cx-12}" cy="138" r="12" fill="none" stroke="#222" stroke-width="3"/><circle cx="${cx+12}" cy="138" r="12" fill="none" stroke="#222" stroke-width="3"/>`:""}<circle cx="${cx-22}" cy="152" r="6" fill="#e8756f" opacity=".6"/><circle cx="${cx+22}" cy="152" r="6" fill="#e8756f" opacity=".6"/><path d="${mo}" stroke="#7a2a2a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`};
+function scene(id,st){const r=st.r,F=st.f;
+if(id[1]=="1"){const m=r==null?"angry":["angry","neutral","calm"][r];return [`<g class="${m=="angry"?"shk":"pop"}">${P(400,"#d9a077","#3a2a1d","short",m,"#c0504d",0)}</g><rect x="110" y="196" width="170" height="40" rx="12" fill="#fff"/><text x="195" y="224" font-size="20" text-anchor="middle" fill="#22201c">⏱️ 12 min wait</text>`,""]}
+if(id=="s2")return [`${P(520,"#e3b48c","#4a2e1c","bun","worry","#3f8f6b",0)}<rect class="wob" x="250" y="212" width="120" height="34" rx="14" fill="#c98a4b"/><path d="M266 222h88" stroke="#8a5a2c" stroke-width="5" stroke-linecap="round"/><rect x="120" y="190" width="80" height="56" rx="5" fill="#2f4fa2"/><text x="160" y="224" font-size="12" text-anchor="middle" fill="#fff">Ingredients</text>${F.has(0)?`<text class="pop" x="160" y="180" font-size="34" text-anchor="middle">🥜</text>`:""}`,`<text x="310" y="284" font-size="14" text-anchor="middle" fill="#fff7e6">Banana bread</text>`];
+if(id=="s3"){const h=F.has(0)?9:40;return [`${P(540,"#c68a63","#2a1a12","short",r==null?"neutral":["calm","neutral","calm"][r],"#d98a2b",1)}<path d="M290 196h68l-9 50h-50z" fill="#fff" stroke="#6a4a2c" stroke-width="3"/><rect class="pop" x="297" y="${244-h}" width="54" height="${h}" fill="#7a4b2e"/><rect x="130" y="186" width="110" height="60" rx="6" fill="#ffd166"/><text x="185" y="222" font-size="13" text-anchor="middle" fill="#22201c">Policy card</text>`,""]}
+if(id=="s4"){const c=r==2?"#1f6b3a":r==1?"#e0a526":"#d33";return [`<g class="${r==2?"lf":""}">${P(250,"#d9a077","#3a2a1d","short",r==2?"neutral":"angry","#c0504d",0)}</g><g class="${r==2?"rt":""}">${P(520,"#8d5a3b","#2a1a12","bun","worry","#7a5aa8",0)}</g><circle class="${r==null?"pulse":r==2?"pop":"pulse fast"}" cx="385" cy="140" r="${r==2?26:46}" fill="none" stroke="${c}" stroke-width="6"/>${r==2?`<text class="pop" x="385" y="200" font-size="44" text-anchor="middle">📞</text>`:""}`,""]}
+if(id=="s5")return [`<g class="${F.size?"":"wob"}">${P(380,"#e3b48c","#6b6b6b","short",F.has(0)?"droop":"neutral","#3f8f6b",1)}</g>${F.has(1)?`<text class="pop" x="520" y="140" font-size="40">⚠️</text><text x="510" y="172" font-size="14" fill="#fff">arm weak</text>`:""}${F.has(2)?`<text class="pop" x="230" y="130" font-size="40">💬</text><text x="224" y="160" font-size="14" fill="#fff">slurred</text>`:""}`,r==2?`<text class="amb" x="580" y="290" font-size="48">🚑</text>`:""];
+return [`<circle cx="650" cy="90" r="44" fill="#fff" stroke="#6a4a2c" stroke-width="6"/><path d="M650 90l-24 16" stroke="#222" stroke-width="5" stroke-linecap="round"/><path class="${r==2||r==1?"":"spin"}" d="M650 90V58" stroke="#d33" stroke-width="3.5" stroke-linecap="round"/><text x="650" y="162" font-size="16" text-anchor="middle" fill="#fff">${r==0?"8:40":"8:10"}</text>${P(300,"#c68a63","#2a1a12","bun",r==2?"calm":"neutral","#d98a2b",0)}<text x="420" y="238" font-size="56">💻</text>${r==2?`<text class="pop" x="190" y="180" font-size="40">👋</text>`:""}`,r==1?`<rect class="pop" width="760" height="300" fill="#000" opacity=".4"/>`:""]}
+const meter=r=>{const t=r==null?15:[15,55,90][r];return `<div class="meter">Customer mood<div><i style="--f:15%;--t:${t}%;background:${t>70?"#1f9d55":t>40?"#e0a526":"#d33"}"></i></div></div>`};
+function draw(){const s=SC[sid],h=s.hot||[],all=h.length==st.f.size,n=st.step,done=st.sel!=null,r=done?s.ch[st.sel].r:null;st.r=r;const [b,a]=scene(sid,st);
+const intro=n==0?`<div class="ic"><div class="icard"><div class="meta">Scenario ${SN.indexOf(ci)+1}</div><h2>${CH[ci][1]}</h2><p>${s.i}</p><p class="meta">Pick the response you’d actually give. Each decision earns up to 2 shift points.</p><button class="btn" data-a="b">Begin scenario</button></div></div>`:"";
+$("scene").innerHTML=`<div class="sw"><svg class="sc" viewBox="0 0 760 300" role="img" aria-label="Coffee shop scene">${BG}${b}${FG}${a}</svg>${intro}</div>`+(n&&sid[1]=="1"?meter(r):"");
+$("ttl").textContent=n==0?"":n==1?"Scene":"Your call";$("body").textContent=n==0?"":n==1?s.t:s.q;
+$("hint").textContent=n==1?"Press Enter or tap Continue":(n==2&&!done&&h.length&&!all?"Tap each item to inspect it before you decide.":"");
+$("clue").innerHTML=n<2?"":h.map((x,i)=>st.f.has(i)?`<div class="fb r1"><b>${x[0]}</b><span>${x[1]}</span></div>`:`<button class="hot" data-i="${i}">${x[0]}</button>`).join("");
+$("opts").innerHTML=n<2?"":s.ch.map((c,i)=>`<button class="opt${st.sel===i?" sel":""}" data-i="${i}"${done||!all?" disabled":""}>${c.t}</button>`).join("");
+$("fbk").innerHTML="";const nx=$("next");
+if(n==1){nx.classList.remove("hide");nx.onclick=()=>{st.step=2;draw()}}
+else if(done){const c=s.ch[st.sel];$("fbk").innerHTML=`<div class="fb r${c.r}"><b>${["Not the best choice","Partly right","Best choice"][c.r]}</b><span>${c.f}</span></div>`;nx.classList.remove("hide");nx.onclick=c.n?()=>{sid=c.n;st={step:1,sel:null,f:new Set()};draw()}:()=>go(ci+1)}
+else nx.classList.add("hide")}
+const sv=()=>{try{localStorage.setItem("mlc",JSON.stringify({ci,gr,qr}))}catch(e){}};
+const ld=()=>{try{return JSON.parse(localStorage.getItem("mlc"))}catch(e){return null}};
+const home=()=>{const p=ld(),ok=p&&p.ci>=1&&p.ci<13;$("resume").classList.toggle("hide",!ok);if(ok)$("resume").textContent=`Resume (chapter ${p.ci+1})`;show("home")};
+function go(i){ci=i;const k=CH[i][0];$("pbar").style.width=(i/13*100)+"%";$("ctx").textContent=`Chapter ${i+1} of 14`;
+if(k=="home")return home();sv();if(k=="end")return fin();
+show("stage");["scene","clue","opts","fbk","hint"].forEach(x=>$(x).innerHTML="");$("body").textContent="";$("next").classList.add("hide");
+if(k=="g"){$("ttl").textContent="Field guide: "+CH[i][1];$("body").innerHTML=G[CH[i][1]];$("next").classList.remove("hide");$("next").onclick=()=>go(i+1)}
+else if(k=="quiz"){qi=0;ql()}
+else{sid=k;st={step:0,sel:null,f:new Set()};draw()}}
+function ql(){const q=Q[qi];$("ttl").textContent=`Knowledge check, question ${qi+1} of ${Q.length}`;$("body").textContent=q.q;$("fbk").innerHTML="";$("next").classList.add("hide");$("opts").innerHTML=q.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}
+function qa(i,b){const q=Q[qi],ok=i==q.a;qr[qi]=ok;[...$("opts").children].forEach(x=>x.disabled=true);b.classList.add("sel");
+$("fbk").innerHTML=`<div class="fb ${ok?"r2":"r0"}"><b>${ok?"Correct":"Not quite"}</b><span>${q.e}</span></div>`;$("next").classList.remove("hide");$("next").onclick=()=>{qi++;qi<Q.length?ql():go(ci+1)}}
+function fin(){show("end");const v=Object.values(gr);$("s1").textContent=`${v.reduce((a,b)=>a+b,0)} of ${v.length*2} points`;$("s2").textContent=`${Object.values(qr).filter(Boolean).length} of ${Q.length} correct`;
+$("take").innerHTML=`<li>Acknowledge first, then solve.</li><li>Never guess about allergens.</li><li>Decline with empathy, a clear limit, and options.</li><li>Threats and possible medical emergencies mean manager or 911 right away.</li>`}
+$("scene").onclick=e=>{if(e.target.closest("[data-a=b]")){st.step=1;draw()}};
+$("clue").onclick=e=>{const b=e.target.closest(".hot");if(b){st.f.add(+b.dataset.i);draw()}};
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const i=+b.dataset.i;if(CH[ci][0]=="quiz")qa(i,b);else{st.sel=i;gr[sid]=SC[sid].ch[i].r;sv();draw()}};
+$("map").onclick=()=>{$("gbody").innerHTML=CH.map((c,i)=>`<button class="ch${i==ci?" cur":""}" data-i="${i}">${i+1}. ${c[0]=="g"?"Field guide: ":""}${c[1]}</button>`).join("");$("ov").classList.add("on")};
+$("gbody").onclick=e=>{const b=e.target.closest(".ch");if(b){$("ov").classList.remove("on");go(+b.dataset.i)}};
+$("close").onclick=()=>$("ov").classList.remove("on");
+const begin=()=>{gr={};qr={};try{localStorage.removeItem("mlc")}catch(e){}go(1)};
+$("start").onclick=begin;$("again").onclick=begin;
+$("resume").onclick=()=>{const p=ld();if(!p)return begin();gr=p.gr||{};qr=p.qr||{};go(p.ci)};
+let rt;$("rst").onclick=()=>{if($("rst").dataset.c){clearTimeout(rt);$("rst").textContent="Start over";delete $("rst").dataset.c;begin()}else{$("rst").dataset.c=1;$("rst").textContent="Tap again to confirm";rt=setTimeout(()=>{$("rst").textContent="Start over";delete $("rst").dataset.c},3000)}};
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&!$("stage").classList.contains("hide")&&!$("next").classList.contains("hide")&&document.activeElement.tagName!="BUTTON")$("next").click()});
+home();
+</script></body></html>
