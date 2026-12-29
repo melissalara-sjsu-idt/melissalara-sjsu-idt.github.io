@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pavlov’s Virtual Lab: Classical Conditioning Simulator</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#1f2a2e;--muted:#5b6b70;--line:#d5dedb;--accent:#1f6f6b;--warn:#b5532a;--stage:#e6efec;--fill:#2f8f83;--badge-n:#e9edf0;--badge-c:#d9f1e6;--badge-c-ink:#14604a;--badge-n-ink:#3b4a52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a1c;--card:#1b2629;--ink:#e6eeee;--muted:#9fb0b2;--line:#2f3f42;--accent:#5cc7bd;--warn:#e68a5c;--stage:#223033;--fill:#4cb8ac;--badge-n:#2a373b;--badge-c:#1d4a3d;--badge-c-ink:#a6ecd2;--badge-n-ink:#c3d0d3}}
+:root[data-theme="dark"]{--bg:#121a1c;--card:#1b2629;--ink:#e6eeee;--muted:#9fb0b2;--line:#2f3f42;--accent:#5cc7bd;--warn:#e68a5c;--stage:#223033;--fill:#4cb8ac;--badge-n:#2a373b;--badge-c:#1d4a3d;--badge-c-ink:#a6ecd2;--badge-n-ink:#c3d0d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Iowan Old Style",serif;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2;margin:0 0 8px}
+.obj{margin:0 0 20px;color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{font-size:1.05rem;margin:0 0 10px}
+.stage{background:var(--stage);border-radius:8px;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.caption{font-family:system-ui,sans-serif;font-size:.95rem;margin:10px 0 0;min-height:2.6em}
+.caption b{color:var(--accent)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:480px){.btns{grid-template-columns:1fr}}
+button{font:600 .92rem system-ui,sans-serif;padding:11px 12px;border-radius:8px;border:1px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;text-align:left}
+button:hover{background:var(--accent);color:var(--card)}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.cell{display:flex;flex-direction:column;gap:6px}
+.cell.food{--c:#1e7a46}.cell.bell{--c:#1f5fbf}.cell.pair{--c:#6b3fb3}.cell.ext{--c:#a8531a}
+button.c{background:var(--c);border-color:var(--c);color:#fff;width:100%}
+button.c:hover{background:var(--c);color:#fff;filter:brightness(1.15)}
+.gloss{font:.8rem/1.4 system-ui,sans-serif;background:var(--stage);border-left:4px solid var(--c);border-radius:4px;padding:6px 8px;color:var(--ink)}
+.gloss b{color:var(--ink)}
+.banner{background:var(--badge-c);color:var(--badge-c-ink);border:2px solid var(--fill);border-radius:10px;padding:12px 16px;margin-bottom:16px;font:600 1rem system-ui,sans-serif;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;animation:pop .5s ease}
+.banner[hidden]{display:none}
+.banner span{display:block;font-weight:400;font-size:.92rem;margin-top:4px}
+.banner button{flex:none;font-size:.8rem;padding:6px 10px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.cell.ext button.nudge{animation:pulse 1.2s 4}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(168,83,26,.4)}}
+@media(prefers-reduced-motion:reduce){.banner,.nudge{animation:none!important}}
+button.reset{border-color:var(--line);color:var(--muted)}
+.btns .wide{grid-column:1/-1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:system-ui,sans-serif;font-size:.9rem;margin-bottom:6px}
+.bar{height:22px;background:var(--stage);border-radius:11px;border:1px solid var(--line);overflow:hidden;position:relative}
+.fill{height:100%;width:0;background:var(--fill);transition:width .5s ease}
+.mark{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--warn)}
+.hint{font:.8rem system-ui,sans-serif;color:var(--muted);margin:6px 0 14px}
+.badge{display:inline-block;font:600 .88rem system-ui,sans-serif;padding:6px 12px;border-radius:999px;background:var(--badge-n);color:var(--badge-n-ink);transition:background .4s}
+.badge.learned{background:var(--badge-c);color:var(--badge-c-ink)}
+.log{height:250px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:8px;font:.88rem/1.5 system-ui,sans-serif;background:var(--bg)}
+.log p{margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.log p:last-child{border:0}
+.log .t{font-weight:700;color:var(--accent)}
+.side{display:flex;flex-direction:column;gap:16px}
+.legend{font:.82rem system-ui,sans-serif;color:var(--muted);margin-top:14px}
+/* dog parts */
+.ear{transform-box:fill-box;transform-origin:50% 0;transition:transform .4s ease}
+#earL{transform:rotate(22deg)}#earR{transform:rotate(-22deg)}
+.alert #earL{transform:translateY(-16px) rotate(-8deg) scaleY(.85)}
+.alert #earR{transform:translateY(-16px) rotate(8deg) scaleY(.85)}
+#tongue,#drool,#bowl,#bell,#sparks{opacity:0;transition:opacity .3s}
+.food #bowl,.bell #bell,.sal #tongue,.sal #drool{opacity:1}
+.alert #sparks{opacity:1}
+.drop{animation:fall 1s infinite ease-in}
+.drop:nth-child(2){animation-delay:.4s}
+@keyframes fall{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.bell #bell g{transform-box:fill-box;transform-origin:50% 0;animation:ring .35s 6 alternate ease-in-out}
+@keyframes ring{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@media(prefers-reduced-motion:reduce){.drop,.bell #bell g{animation:none}.ear,.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pavlov’s Virtual Lab: Classical Conditioning Simulator</h1>
+  <p class="obj"><b>Objective:</b> By running acquisition and extinction trials, you will be able to explain how a neutral stimulus becomes a conditioned stimulus that triggers a conditioned response.</p>
+
+  <div class="banner" id="banner" role="status" hidden>
+    <div>🎉 Conditioning Acquired: The neutral stimulus is now a conditioned stimulus!<span>Association strength has reached 100%. Now try the orange “Ring Bell Without Food (Extinction Trial)” button to see what happens when the prediction stops coming true.</span></div>
+    <button id="bDismiss" class="reset">Dismiss</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>The Subject</h2>
+      <div class="stage" id="stage">
+        <svg viewBox="0 0 320 250" role="img" aria-label="Cartoon dog subject showing its current state">
+          <rect x="0" y="205" width="320" height="45" fill="#c9d9d4" opacity=".6"/>
+          <g id="bell"><line x1="262" y1="14" x2="262" y2="30" stroke="#8a6b2f" stroke-width="3"/><g><path d="M246 62 Q246 32 262 32 Q278 32 278 62 Z" fill="#e0b13f" stroke="#8a6b2f" stroke-width="2"/><rect x="243" y="60" width="38" height="5" rx="2" fill="#8a6b2f"/><circle cx="262" cy="70" r="4" fill="#8a6b2f"/></g></g>
+          <g id="bowl"><path d="M40 205 Q40 225 70 225 Q100 225 100 205 Z" fill="#b5532a"/><ellipse cx="70" cy="205" rx="30" ry="6" fill="#8a3d1c"/><circle cx="60" cy="200" r="5" fill="#8b5a2b"/><circle cx="72" cy="198" r="5" fill="#a56d36"/><circle cx="82" cy="201" r="4.5" fill="#8b5a2b"/></g>
+          <ellipse cx="160" cy="205" rx="62" ry="30" fill="#c98f55"/>
+          <g class="ear" id="earL"><ellipse cx="108" cy="80" rx="20" ry="38" fill="#8f5a2b"/></g>
+          <g class="ear" id="earR"><ellipse cx="212" cy="80" rx="20" ry="38" fill="#8f5a2b"/></g>
+          <ellipse cx="160" cy="125" rx="62" ry="56" fill="#dca468"/>
+          <ellipse cx="160" cy="147" rx="30" ry="22" fill="#f1d3ac"/>
+          <circle cx="137" cy="112" r="7" fill="#1f2a2e"/><circle cx="183" cy="112" r="7" fill="#1f2a2e"/>
+          <circle cx="139" cy="110" r="2.2" fill="#fff"/><circle cx="185" cy="110" r="2.2" fill="#fff"/>
+          <ellipse cx="160" cy="136" rx="10" ry="7" fill="#1f2a2e"/>
+          <path d="M146 154 Q160 164 174 154" fill="none" stroke="#1f2a2e" stroke-width="2.5" stroke-linecap="round"/>
+          <path id="tongue" d="M154 158 Q160 182 166 158 Z" fill="#e0707f"/>
+          <g id="drool"><circle class="drop" cx="160" cy="176" r="3.5" fill="#6fb7e8"/><circle class="drop" cx="167" cy="176" r="3" fill="#6fb7e8"/></g>
+          <g id="sparks" stroke="#b5532a" stroke-width="3" stroke-linecap="round"><path d="M96 40 l-8 -8"/><path d="M224 40 l8 -8"/><path d="M160 30 v-11"/></g>
+        </svg>
+      </div>
+      <p class="caption" id="caption" aria-live="polite"><b>Baseline / Neutral:</b> The dog is calm. No salivation.</p>
+
+      <div class="btns">
+        <div class="cell food"><button id="bFood" class="c">Present Food (UCS)</button><div class="gloss"><b>UCS (Unconditioned Stimulus):</b> something that triggers a response automatically, with no learning needed. Here, food.</div></div>
+        <div class="cell bell"><button id="bBell" class="c">Ring Bell (NS)</button><div class="gloss"><b>NS (Neutral Stimulus):</b> something that causes no meaningful response yet. Here, the bell before learning.</div></div>
+        <div class="cell pair"><button id="bPair" class="c">Pair Bell + Food (Acquisition Trial)</button><div class="gloss"><b>CS (Conditioned Stimulus):</b> a once-neutral stimulus that now triggers a response because it was paired with a UCS. The bell becomes a CS.</div></div>
+        <div class="cell ext"><button id="bExt" class="c">Ring Bell Without Food (Extinction Trial)</button><div class="gloss"><b>CR (Conditioned Response):</b> the learned reaction to the CS, such as drooling at the bell. It fades when the bell keeps coming without food.</div></div>
+        <button id="bReset" class="reset wide">Reset Lab</button>
+      </div>
+      <p class="legend">UCS = Unconditioned Stimulus · UCR = Unconditioned Response · NS = Neutral Stimulus · CS = Conditioned Stimulus · CR = Conditioned Response</p>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h2>Dynamic Feedback</h2>
+        <div class="row"><span>Association Strength</span><b id="pct">0%</b></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div class="fill" id="fill"></div><div class="mark" title="Learning threshold (50%)"></div></div>
+        <p class="hint">Dashed line = 50% learning threshold. Paired trials add 25%. Extinction trials subtract 20%.</p>
+        <div class="row"><span>Current Status of the Bell</span></div>
+        <span class="badge" id="badge">Unconditioned Stimulus / Neutral</span>
+      </div>
+      <div class="card">
+        <h2>Pedagogical Event Log</h2>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var THRESHOLD = 50, strength = 0, trial = 0, timer = null, wasFull = false;
+  var stage = document.getElementById('stage');
+  var caption = document.getElementById('caption');
+  var logEl = document.getElementById('log');
+
+  function setScene(classes, text) {
+    stage.className = 'stage ' + classes;
+    caption.innerHTML = text;
+    clearTimeout(timer);
+    if (classes) {
+      timer = setTimeout(function () {
+        stage.className = 'stage';
+        caption.innerHTML = '<b>Baseline / Neutral:</b> The dog is calm. No salivation.';
+      }, 4500);
+    }
+  }
+
+  function render() {
+    document.getElementById('pct').textContent = strength + '%';
+    document.getElementById('fill').style.width = strength + '%';
+    document.getElementById('bar').setAttribute('aria-valuenow', strength);
+    var b = document.getElementById('badge');
+    var learned = strength >= THRESHOLD;
+    b.textContent = learned ? 'Conditioned Stimulus (Learned)' : 'Unconditioned Stimulus / Neutral';
+    b.className = 'badge' + (learned ? ' learned' : '');
+    var banner = document.getElementById('banner');
+    var ext = document.getElementById('bExt');
+    if (strength === 100 && !wasFull) {
+      banner.hidden = false;
+      ext.classList.remove('nudge');
+      void ext.offsetWidth;
+      ext.classList.add('nudge');
+    } else if (strength < 100) {
+      banner.hidden = true;
+      ext.classList.remove('nudge');
+    }
+    wasFull = strength === 100;
+  }
+  document.getElementById('bDismiss').onclick = function () {
+    document.getElementById('banner').hidden = true;
+  };
+
+  function log(label, text) {
+    var p = document.createElement('p');
+    p.innerHTML = '<span class="t">' + label + ':</span> ' + text;
+    logEl.insertBefore(p, logEl.firstChild);
+  }
+
+  function nextTrial() { trial += 1; return 'Trial ' + trial; }
+
+  document.getElementById('bFood').onclick = function () {
+    log(nextTrial(), 'Food presented alone produces an Unconditioned Response (UCR): the dog salivates automatically. No learning is needed, because food is an Unconditioned Stimulus (UCS). Association strength is unchanged.');
+    setScene('food sal', '<b>Food Only:</b> Salivation. This is the Unconditioned Response (UCR).');
+  };
+
+  document.getElementById('bBell').onclick = function () {
+    if (strength >= THRESHOLD) {
+      log(nextTrial(), 'Bell alone now produces salivation. The bell has become a Conditioned Stimulus (CS), and the drooling is a Conditioned Response (CR). Ringing it without food does not change the association by itself. Only an extinction trial weakens it.');
+      setScene('bell sal', '<b>Bell Only (After Conditioning):</b> Salivation. This is the Conditioned Response (CR).');
+    } else {
+      log(nextTrial(), 'Bell alone is a Neutral Stimulus (NS). The dog perks up its ears (an orienting response) but does not salivate, because the bell has not yet been linked to food. Association strength is ' + strength + '%.');
+      setScene('bell alert', '<b>Bell Only (Before Conditioning):</b> Alert, curious ears. No salivation.');
+    }
+  };
+
+  document.getElementById('bPair').onclick = function () {
+    var before = strength;
+    strength = Math.min(100, strength + 25);
+    var t = nextTrial();
+    var msg = 'Acquisition: the bell (NS) is presented right before the food (UCS), so the dog salivates (UCR) and starts linking the two. Strength ' + before + '% → ' + strength + '%.';
+    if (before < THRESHOLD && strength >= THRESHOLD) msg += ' Threshold reached! The bell is now a Conditioned Stimulus (CS).';
+    if (before === 100) msg = 'Acquisition: the association is already at its maximum (100%). Extra pairings strengthen nothing further, which is why learning curves level off.';
+    log(t, msg);
+    setScene('bell food sal', '<b>Bell + Food:</b> Salivation to the food (UCR) while the bell is learned as a signal.');
+    render();
+  };
+
+  document.getElementById('bExt').onclick = function () {
+    var before = strength;
+    var wasLearned = before >= THRESHOLD;
+    strength = Math.max(0, strength - 20);
+    var t = nextTrial();
+    var msg;
+    if (before === 0) {
+      msg = 'Extinction: there is no association to weaken yet (0%). The bell is still a Neutral Stimulus (NS), so the dog only perks up its ears.';
+    } else {
+      msg = 'Extinction: the bell (CS) is presented without food (UCS), so the prediction fails and the Conditioned Response weakens. Strength ' + before + '% → ' + strength + '%.';
+      if (wasLearned && strength < THRESHOLD) msg += ' Below threshold: the bell no longer triggers salivation.';
+      else if (wasLearned) msg += ' The dog still salivates, but the association is weaker.';
+    }
+    log(t, msg);
+    if (wasLearned) setScene('bell sal', '<b>Extinction Trial:</b> The dog still salivates (CR), but the link is weakening.');
+    else setScene('bell alert', '<b>Extinction Trial:</b> Alert ears only. No salivation, because the bell is not a learned signal.');
+    render();
+  };
+
+  document.getElementById('bReset').onclick = function () {
+    strength = 0; trial = 0;
+    logEl.innerHTML = '';
+    setScene('', '');
+    stage.className = 'stage';
+    caption.innerHTML = '<b>Baseline / Neutral:</b> The dog is calm. No salivation.';
+    log('Lab ready', 'A new subject has no association between the bell and food. Try ringing the bell first, then present food, then pair them.');
+    render();
+  };
+
+  log('Lab ready', 'A new subject has no association between the bell and food. Try ringing the bell first, then present food, then pair them.');
+  render();
+})();
+</script>
+</body>
+</html>
