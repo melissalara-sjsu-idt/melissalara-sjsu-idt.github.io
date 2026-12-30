@@ -14,9 +14,16 @@
     }
     a { color: #2563eb; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    nav {
+
+    /* Nav */
+    .nav-wrap {
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav {
       padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
@@ -24,7 +31,6 @@
       max-width: 1000px;
       margin: 0 auto;
     }
-    .nav-wrap { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; }
     .brand { font-weight: 700; color: #0f172a; font-size: 1.05rem; }
     .nav-links a { margin-left: 1.25rem; color: #475569; font-size: 0.95rem; font-weight: 500; }
     .nav-links a:hover { color: #0f172a; text-decoration: none; }
@@ -36,36 +42,22 @@
       padding: 4.5rem 1.5rem;
       text-align: center;
     }
-    header h1 { font-size: 2.3rem; margin-bottom: 0.75rem; }
-    header p {
-      color: #cbd5e1;
-      font-size: 1.1rem;
-      max-width: 640px;
-      margin: 0 auto 1.75rem;
-    }
-    .hero-btn {
-      display: inline-block;
-      background: #2563eb;
-      color: #ffffff;
-      padding: 0.7rem 1.4rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .hero-btn:hover { background: #1d4ed8; text-decoration: none; }
+    header .inner { max-width: 760px; margin: 0 auto; }
+    header h1 { font-size: 2.3rem; margin-bottom: 0.75rem; line-height: 1.2; }
+    header p { color: #cbd5e1; font-size: 1.1rem; }
 
-    /* Sections */
-    main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; }
-    section { margin-bottom: 3.5rem; }
+    /* Main Layout */
+    main { max-width: 1000px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    section { margin-bottom: 4rem; }
     h2 {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       color: #0f172a;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
       padding-bottom: 0.5rem;
       border-bottom: 2px solid #e2e8f0;
     }
 
-    /* Project Cards */
+    /* Project Grid & Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -76,10 +68,10 @@
       border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 1.5rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .tag {
       display: inline-block;
@@ -87,62 +79,45 @@
       color: #1d4ed8;
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.2rem 0.6rem;
+      padding: 0.25rem 0.6rem;
       border-radius: 999px;
       margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .card h3 { font-size: 1.2rem; color: #0f172a; margin-bottom: 0.5rem; }
-    .card p { font-size: 0.95rem; color: #475569; margin-bottom: 1rem; }
-    .tools { font-size: 0.85rem; color: #64748b; margin-bottom: 1.25rem; }
+    .card p { font-size: 0.95rem; color: #475569; margin-bottom: 0.9rem; }
+    .card .tools { font-size: 0.85rem; color: #64748b; margin-bottom: 1.25rem; }
+
+    /* Buttons */
     .btn {
       display: inline-block;
-      background: #0f172a;
+      background: #2563eb;
       color: #ffffff;
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
       font-size: 0.9rem;
-      font-weight: 500;
-      text-align: center;
-    }
-    .btn:hover { background: #1e293b; text-decoration: none; }
-    .btn.muted { background: #e2e8f0; color: #64748b; pointer-events: none; }
-
-    /* Process & Toolkit */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-    .pillar {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 1.25rem;
-    }
-    .pillar h3 { font-size: 1rem; color: #0f172a; margin-bottom: 0.4rem; }
-    .pillar p { font-size: 0.9rem; color: #475569; }
-
-    /* About */
-    .about-box {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 1.75rem;
-    }
-    .about-box p { margin-bottom: 1rem; color: #334155; }
-    .contact-links a {
-      display: inline-block;
-      margin-right: 1.25rem;
       font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    footer {
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
       text-align: center;
-      padding: 2rem 1rem;
-      color: #64748b;
-      font-size: 0.85rem;
+      align-self: flex-start;
+    }
+    .btn:hover { background: #1d4ed8; text-decoration: none; }
+    .btn.muted {
+      background: #e2e8f0;
+      color: #475569;
+      cursor: default;
+    }
+    .btn.muted:hover { background: #e2e8f0; }
+
+    /* About & Footer */
+    .about p { max-width: 720px; color: #334155; font-size: 1rem; margin-bottom: 1rem; }
+    footer {
+      background: #ffffff;
       border-top: 1px solid #e2e8f0;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: #64748b;
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -153,30 +128,32 @@
       <a class="brand" href="#">Melissa Lara</a>
       <div class="nav-links">
         <a href="#projects">Projects</a>
-        <a href="#process">Process</a>
         <a href="#about">About</a>
       </div>
     </nav>
   </div>
 
   <header>
-    <h1>Instructional Design &amp; Technology</h1>
-    <p>Designing interactive, research-backed learning experiences that turn complex theory into engaging practice.</p>
-    <a class="hero-btn" href="#projects">View Selected Work</a>
+    <div class="inner">
+      <h1>Melissa Lara</h1>
+      <p>Instructional Design &amp; Technology Portfolio · Interactive Learning Modules &amp; Scenario-Based Design</p>
+    </div>
   </header>
 
   <main>
+
     <section id="projects">
       <h2>Selected Projects</h2>
       <div class="grid">
+
         <div class="card">
           <div>
-            <span class="tag">Interactive Learning</span>
+            <span class="tag">Interactive Lab</span>
             <h3>Pavlov’s Virtual Lab</h3>
-            <p>A browser-based classical conditioning simulator allowing learners to experiment with stimulus-response pairings in real time.</p>
-            <p class="tools"><strong>Focus:</strong> Behaviorism · Interactive Prototyping · HTML/CSS/JS</p>
+            <p>An interactive classical conditioning simulator exploring stimuli, responses, and acquisition.</p>
+            <p class="tools"><strong>Focus:</strong> Learning Theory · Simulation · HTML/CSS/JS</p>
           </div>
-          <a class="btn" href="projects/pavlov-lab.html">Launch Simulator →</a>
+          <a class="btn" href="projects/pavlov-lab.html">Launch Project →</a>
         </div>
 
         <div class="card">
@@ -188,49 +165,37 @@
           </div>
           <a class="btn" href="projects/Behind%20the%20Counter_%20Handling%20Difficult%20Customers.html">Launch Project →</a>
         </div>
-        
 
-      
-      <div class="card">
-        <div>
-          <span class="tag">Interactive Scenario</span>
-          <h3>Trailhead Trouble</h3>
-          <p>Short 1–2 sentence description of what learners do in Trailhead Trouble.</p>
-          <p class="tools"><strong>Focus:</strong> Scenario Design · Interactive Learning · HTML/CSS/JS</p>
+        <div class="card">
+          <div>
+            <span class="tag">Interactive Scenario</span>
+            <h3>Trailhead Trouble</h3>
+            <p>An interactive decision-making scenario focused on navigating trail challenges and safety choices.</p>
+            <p class="tools"><strong>Focus:</strong> Scenario Design · Interactive Learning · HTML/CSS/JS</p>
+          </div>
+          <a class="btn" href="projects/Trailhead-Trouble-Index.html">Launch Project →</a>
         </div>
-        <a class="btn" href="projects/Trailhead%20Trouble%20Index.html">Launch Project →</a>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="tag">Project Tag</span>
-          <h3>Project 2 Title</h3>
-          <p>Short 1–2 sentence description of your second new project.</p>
-          <p class="tools"><strong>Focus:</strong> Topic · Skill · HTML/CSS/JS</p>
+        <div class="card">
+          <div>
+            <span class="tag">Interactive Scenario</span>
+            <h3>Bend the Books</h3>
+            <p>An interactive learning module exploring ethical decision-making and workplace scenarios.</p>
+            <p class="tools"><strong>Focus:</strong> Scenario Design · Interactive Learning · HTML/CSS/JS</p>
+          </div>
+          <a class="btn" href="projects/bend-the-books.html">Launch Project →</a>
         </div>
-        <a class="btn" href="projects/REPLACE-WITH-FILE-2.html">Launch Project →</a>
-      </div>
 
-      <div class="card">
-        <div>
-          <span class="tag">Project Tag</span>
-          <h3>Project 3 Title</h3>
-          <p>Short 1–2 sentence description of your third new project.</p>
-          <p class="tools"><strong>Focus:</strong> Topic · Skill · HTML/CSS/JS</p>
+        <div class="card">
+          <div>
+            <span class="tag">Interactive Scenario</span>
+            <h3>The Tense Call</h3>
+            <p>An interactive scenario-based module practicing communication under pressure.</p>
+            <p class="tools"><strong>Focus:</strong> Scenario Design · Communication · HTML/CSS/JS</p>
+          </div>
+          <a class="btn" href="projects/the-tense-call.html">Launch Project →</a>
         </div>
-        <a class="btn" href="projects/REPLACE-WITH-FILE-3.html">Launch Project →</a>
-      </div>
-      <!-- 👆 END OF NEW CARDS 👆 -->
 
-      <div class="card">
-        <div>
-          <span class="tag">Case Study</span>
-          <h3>Next Project Coming Soon</h3>
-          <p>Additional learning modules, course designs, and instructional design artifacts from my SJSU IDT work will be added here.</p>
-          <p class="tools"><strong>Focus:</strong> Curriculum Design · Assessment · Multimedia</p>
-        </div>
-        <span class="btn muted">In Progress</span>
-      </div>
         <div class="card">
           <div>
             <span class="tag">Case Study</span>
@@ -240,41 +205,19 @@
           </div>
           <span class="btn muted">In Progress</span>
         </div>
+
       </div>
     </section>
 
-    <section id="process">
-      <h2>Design Process &amp; Toolkit</h2>
-      <div class="pillars">
-        <div class="pillar">
-          <h3>Methodology</h3>
-          <p>ADDIE, SAM, Backward Design, and Universal Design for Learning (UDL).</p>
-        </div>
-        <div class="pillar">
-          <h3>Authoring &amp; LMS</h3>
-          <p>Interactive web prototypes, Canvas, Storyline, Rise, and Canva.</p>
-        </div>
-        <div class="pillar">
-          <h3>Learning Science</h3>
-          <p>Behaviorism, cognitivism, constructivism, and formative assessment design.</p>
-        </div>
-      </div>
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>I am an Instructional Design &amp; Technology graduate student at San José State University (SJSU) designing engaging, learner-centered interactive experiences, branching scenarios, and web-based learning modules.</p>
     </section>
 
-    <section id="about">
-      <h2>About &amp; Contact</h2>
-      <div class="about-box">
-        <p>Hi, I’m <strong>Melissa Lara</strong>, an Instructional Design &amp; Technology graduate student at <strong>San José State University (SJSU)</strong>. I enjoy building practical, learner-centered tools that bridge educational theory and modern technology.</p>
-        <div class="contact-links">
-          <a href="mailto:melissa.lara@sjsu.edu">Email Me</a>
-          <a href="https://github.com/melissalara-sjsu-idt">GitHub Profile</a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
-    &copy; 2026 Melissa Lara · San José State University IDT Portfolio
+    <p>© 2026 Melissa Lara · SJSU Instructional Design &amp; Technology</p>
   </footer>
 
 </body>
