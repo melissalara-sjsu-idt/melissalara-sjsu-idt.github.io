@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas Accessibility Job Aid | Melissa Lara</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    header a { color: #93c5fd; font-size: 0.9rem; text-decoration: none; display: inline-block; margin-bottom: 0.75rem; }
+    header h1 { font-size: 1.9rem; margin-bottom: 0.4rem; }
+    header p { color: #cbd5e1; max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+    main { max-width: 820px; margin: 2rem auto; padding: 0 1.25rem 3rem; }
+    .progress-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+      position: sticky;
+      top: 0.75rem;
+      z-index: 5;
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; font-weight: 600; color: #0f172a; }
+    .bar-bg { background: #e2e8f0; height: 12px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { background: #2563eb; height: 100%; width: 0%; transition: width 0.25s ease; }
+    .category {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .category h2 { font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem; padding-bottom: 0.4rem; border-bottom: 2px solid #eff6ff; }
+    .item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid #f1f5f9; }
+    .item:last-child { border-bottom: none; }
+    .item input[type="checkbox"] { width: 1.15rem; height: 1.15rem; margin-top: 0.25rem; accent-color: #2563eb; cursor: pointer; flex-shrink: 0; }
+    .item-body { flex: 1; }
+    .item label { font-weight: 600; color: #1e293b; cursor: pointer; display: block; }
+    .item.done label { text-decoration: line-through; color: #64748b; }
+    details { margin-top: 0.3rem; font-size: 0.88rem; color: #475569; }
+    summary { cursor: pointer; color: #2563eb; font-weight: 500; }
+    .actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #e2e8f0; color: #1e293b; }
+    button.secondary:hover { background: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">← Back to Portfolio</a>
+    <h1>Accessible Canvas Course Job Aid</h1>
+    <p>A practical WCAG-aligned pre-launch checklist for instructional designers and instructors. Check off each item as you verify your course.</p>
+  </header>
+
+  <main>
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>Course Accessibility Progress</span>
+        <span id="statusText">0 of 8 checked (0%)</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <div class="category">
+      <h2>1. Text Structure &amp; Visuals</h2>
+      <div class="item">
+        <input type="checkbox" id="c1">
+        <div class="item-body">
+          <label for="c1">Use true Heading styles (H2, H3) in logical order</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Screen readers rely on heading tags—not bolded or enlarged text—to let learners jump between sections. Never skip from H2 straight to H4.</details>
+        </div>
+      </div>
+      <div class="item">
+        <input type="checkbox" id="c2">
+        <div class="item-body">
+          <label for="c2">Add concise alt text to all instructional images</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Describe the key concept shown in under ~125 characters. For purely decorative icons or borders, mark them as "Decorative."</details>
+        </div>
+      </div>
+      <div class="item">
+        <input type="checkbox" id="c3">
+        <div class="item-body">
+          <label for="c3">Verify color contrast (minimum 4.5:1 for normal text)</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Avoid light gray or neon text on white backgrounds, and never use color alone (like "items in red are due") to communicate meaning.</details>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <h2>2. Links &amp; Documents</h2>
+      <div class="item">
+        <input type="checkbox" id="c4">
+        <div class="item-body">
+          <label for="c4">Write descriptive hyperlinks instead of "Click here"</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Instead of "Click here for the syllabus," write "Download the Spring Syllabus (PDF)." Screen readers often list links out of context.</details>
+        </div>
+      </div>
+      <div class="item">
+        <input type="checkbox" id="c5">
+        <div class="item-body">
+          <label for="c5">Ensure uploaded PDFs are selectable text (not scanned images)</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Try highlighting a sentence in the PDF. If you can't select individual words, run OCR or provide an HTML/Word alternative.</details>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <h2>3. Multimedia &amp; Interaction</h2>
+      <div class="item">
+        <input type="checkbox" id="c6">
+        <div class="item-body">
+          <label for="c6">Review and edit video captions for accuracy</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Auto-generated captions miss punctuation, acronyms, and technical terms. Always verify key vocabulary and speaker labels.</details>
+        </div>
+      </div>
+      <div class="item">
+        <input type="checkbox" id="c7">
+        <div class="item-body">
+          <label for="c7">Provide transcripts for audio-only lectures or podcasts</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Place a clean text transcript directly below the audio player so learners can read, search, or skim at their own pace.</details>
+        </div>
+      </div>
+      <div class="item">
+        <input type="checkbox" id="c8">
+        <div class="item-body">
+          <label for="c8">Check keyboard navigation for embedded interactives</label>
+          <details><summary>Why this matters &amp; quick tip</summary>Try pressing the Tab and Enter keys to move through quizzes or buttons without using a mouse.</details>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button onclick="window.print()">Print / Save Checklist as PDF</button>
+      <button class="secondary" onclick="resetAll()">Reset All</button>
+    </div>
+  </main>
+
+  <script>
+    const boxes = document.querySelectorAll('input[type="checkbox"]');
+    const barFill = document.getElementById('barFill');
+    const statusText = document.getElementById('statusText');
+
+    function updateProgress() {
+      const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+      const total = boxes.length;
+      const pct = Math.round((checked / total) * 100);
+      barFill.style.width = pct + '%';
+      statusText.textContent = `${checked} of ${total} checked (${pct}%)`;
+      boxes.forEach(b => b.closest('.item').classList.toggle('done', b.checked));
+    }
+
+    function resetAll() {
+      boxes.forEach(b => b.checked = false);
+      updateProgress();
+    }
+
+    boxes.forEach(b => b.addEventListener('change', updateProgress));
+  </script>
+</body>
+</html>
