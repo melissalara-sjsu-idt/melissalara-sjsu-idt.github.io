@@ -33,7 +33,6 @@
     body.theme-busy { --bg-a: #272038; --bg-b: #3b2d4d; --accent: #f472b6; }
     body.theme-sunset { --bg-a: #3b1d2a; --bg-b: #b45309; --accent: #fbbf24; }
 
-    /* Top Bar */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -57,7 +56,6 @@
     .pip.done { background: var(--good); }
     .pip.active { background: var(--accent); width: 38px; }
 
-    /* Main Stage */
     main {
       flex: 1;
       display: flex;
@@ -74,11 +72,6 @@
       border-radius: 20px;
       padding: 2.25rem;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      animation: fadeUp 0.55s ease;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .scene-meta {
@@ -92,7 +85,6 @@
     .clock-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -120,7 +112,6 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Dialogue Box */
     .dialogue {
       background: rgba(255, 255, 255, 0.06);
       border-left: 4px solid var(--accent);
@@ -138,7 +129,6 @@
       margin-bottom: 0.25rem;
     }
 
-    /* Choices */
     .choices { display: flex; flex-direction: column; gap: 0.75rem; }
     .choice-btn {
       width: 100%;
@@ -151,18 +141,15 @@
       font-size: 0.96rem;
       line-height: 1.45;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .choice-btn:hover:not(:disabled) {
       background: rgba(255, 255, 255, 0.14);
       border-color: var(--accent);
-      transform: translateX(4px);
     }
     .choice-btn.picked-best { border-color: var(--good); background: rgba(74, 222, 128, 0.14); }
     .choice-btn.picked-ok { border-color: var(--warn); background: rgba(251, 191, 36, 0.12); }
     .choice-btn:disabled { cursor: default; opacity: 0.78; }
 
-    /* Feedback */
     .feedback {
       margin-top: 1.25rem;
       padding: 1rem 1.2rem;
@@ -171,7 +158,7 @@
       line-height: 1.55;
       display: none;
     }
-    .feedback.show { display: block; animation: fadeUp 0.35s ease; }
+    .feedback.show { display: block; }
     .feedback.best { background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.45); }
     .feedback.ok { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.45); }
 
@@ -185,11 +172,8 @@
       font-weight: 700;
       font-size: 0.96rem;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .primary-btn:hover { transform: translateY(-2px); opacity: 0.94; }
 
-    /* Drive Home Recap */
     .recap-list { display: flex; flex-direction: column; gap: 0.8rem; margin: 1.25rem 0 1.5rem; }
     .recap-item {
       background: rgba(255, 255, 255, 0.07);
@@ -239,19 +223,36 @@
 
   <div class="topbar">
     <a href="../index.html">← Back to Portfolio</a>
-    <div class="timeline" id="timeline"></div>
+    <div class="timeline" id="timeline">
+      <span class="pip"></span>
+      <span class="pip"></span>
+      <span class="pip"></span>
+      <span class="pip"></span>
+    </div>
     <span id="stageLabel">Intro</span>
   </div>
 
   <main>
-    <div class="stage" id="stage"></div>
+    <div class="stage" id="stage">
+      <div class="scene-meta">
+        <span class="clock-pill">Interactive Simulation</span>
+        <span class="trust-meter">5-Minute Experience</span>
+      </div>
+      <h1>A First Day on the Job, Start to Finish</h1>
+      <p class="narrative">Step into the shoes of a brand-new veterinary assistant starting the night before your first shift. Practice real conversations with pet parents, make decisions under pressure, and build trust in a risk-free environment.</p>
+      <div class="dialogue">
+        <div class="speaker">What You Will Practice</div>
+        Calming anxious pets and owners, clearly explaining preventive care, and balancing a busy schedule with empathy. At the end of the day, your drive home will connect your choices to real clinic outcomes.
+      </div>
+      <button class="primary-btn" onclick="startSim()">Begin Your First Day →</button>
+    </div>
   </main>
 
   <script>
-    const scenes = [
+    var scenes = [
       {
         theme: "theme-night",
-        time: "8:30 PM · The Night Before",
+        time: "8:30 PM - The Night Before",
         label: "Night Before",
         title: "Your first day at the clinic starts tomorrow.",
         narrative: "Your scrubs are folded on the chair, your non-slip shoes are by the door, and the butterflies are kicking in. You have about 45 minutes before you should head to sleep.",
@@ -262,7 +263,7 @@
             text: "Skim the morning appointment sheet, pack your essentials, set two alarms, and wind down early.",
             best: true,
             points: 25,
-            feedback: "Smart move. Getting rest and knowing the morning's first patients sets you up to be calm, observant, and welcoming.",
+            feedback: "Smart move. Getting rest and knowing the first patients sets you up to be calm, observant, and welcoming.",
             recapTitle: "Showed up rested and prepared",
             recapDetail: "Starting calm helped you greet nervous pet parents warmly and keep exam room turnover smooth."
           },
@@ -286,12 +287,12 @@
       },
       {
         theme: "theme-morning",
-        time: "8:00 AM · Exam Room 2",
+        time: "8:00 AM - Exam Room 2",
         label: "Morning Check-In",
         title: "Calming a nervous pup and his owner.",
         narrative: "You lead Sarah and her rescue dog, Milo, into Exam Room 2 for his annual checkup. Milo tucks his tail and hides behind Sarah's legs while she bounces nervously.",
         speaker: "Sarah",
-        quote: "I'm so sorry, he's shaking! The last vet we went to just rushed in and grabbed him, and he's been terrified of clinics ever since.",
+        quote: "I am so sorry, he is shaking! The last vet we went to just rushed in and grabbed him, and he has been terrified of clinics ever since.",
         choices: [
           {
             text: "Kneel to the side with calm body language, avoid looming over Milo, offer a soft voice and a clinic-approved treat, and tell Sarah you will go at his pace.",
@@ -302,7 +303,7 @@
             recapDetail: "Slow, gentle body language and clear communication built instant trust with Sarah."
           },
           {
-            text: "Walk right up, pat the exam table warmly, and say, \"Come on buddy, let's get your weight out of the way real quick!\"",
+            text: "Walk right up, pat the exam table warmly, and tell Milo you will get his weight out of the way real quick.",
             best: false,
             points: 10,
             feedback: "Staying upbeat helps, though moving too fast toward a fearful dog can raise his stress and make Sarah anxious too.",
@@ -321,12 +322,12 @@
       },
       {
         theme: "theme-clinic",
-        time: "10:30 AM · Exam Room 1",
+        time: "10:30 AM - Exam Room 1",
         label: "Preventive Care",
         title: "Clearly explaining pre-anesthetic bloodwork.",
         narrative: "Your next patient, Mr. Torres, is dropping off his 8-year-old cat, Luna, for a routine dental cleaning. He pauses over the consent form and looks uncertain.",
         speaker: "Mr. Torres",
-        quote: "Is the pre-anesthetic bloodwork really necessary? Luna seems totally healthy at home, and I'm trying to keep the bill reasonable.",
+        quote: "Is the pre-anesthetic bloodwork really necessary? Luna seems totally healthy at home, and I am trying to keep the bill reasonable.",
         choices: [
           {
             text: "Explain calmly that bloodwork takes just a few minutes and lets Dr. Rivera check Luna's liver and kidneys before anesthesia, catching hidden issues so the procedure is as safe as possible.",
@@ -337,15 +338,15 @@
             recapDetail: "Framing the test around Luna's safety helped Mr. Torres make an informed, confident decision."
           },
           {
-            text: "Say, \"It's just our hospital policy for cats over seven, so you'll need to initial that line.\"",
+            text: "Tell him it is just hospital policy for cats over seven, so he will need to initial that line.",
             best: false,
             points: 10,
-            feedback: "Stating policy gets the form signed, though pet parents feel much better when they understand the actual 'why' for their pet.",
+            feedback: "Stating policy gets the form signed, though pet parents feel much better when they understand the actual reason for their pet.",
             recapTitle: "Followed clinic protocols consistently",
             recapDetail: "You kept the process moving, and pairing policy with the health benefit builds stronger acceptance."
           },
           {
-            text: "Tell him, \"If you're worried about cost, go ahead and decline it today,\" without checking with Dr. Rivera.",
+            text: "Tell him he can go ahead and decline it today without checking with Dr. Rivera.",
             best: false,
             points: 5,
             feedback: "Being empathetic about cost matters, though medical recommendations should always be discussed with the veterinarian first.",
@@ -356,12 +357,12 @@
       },
       {
         theme: "theme-busy",
-        time: "2:15 PM · Afternoon Rush",
+        time: "2:15 PM - Afternoon Rush",
         label: "Schedule Flow",
         title: "Keeping the lobby friendly when behind schedule.",
         narrative: "An unexpected urgent-care walk-in pushed the afternoon back by 15 minutes. Jordan is sitting in the lobby holding a fidgety puppy in a carrier and keeps glancing at the clock.",
         speaker: "Jordan",
-        quote: "Hey, our appointment was at 2:00. Bella is getting restless in here. Do you know how much longer it'll be?",
+        quote: "Hey, our appointment was at 2:00. Bella is getting restless in here. Do you know how much longer it will be?",
         choices: [
           {
             text: "Thank Jordan for waiting, give an honest 10-minute update, offer a quiet exam room right away so Bella can relax out of the busy lobby, and prep the basics for Dr. Rivera.",
@@ -372,7 +373,7 @@
             recapDetail: "Honest updates and proactive room prep kept the afternoon smooth and preserved client goodwill."
           },
           {
-            text: "Smile and say, \"Just a couple more minutes!\" even though you know it will be at least ten.",
+            text: "Smile and say it will be just a couple more minutes, even though you know it will be at least ten.",
             best: false,
             points: 10,
             feedback: "Underestimating the wait usually backfires when clients feel misled. Realistic updates build much more trust.",
@@ -391,37 +392,17 @@
       }
     ];
 
-    let step = -1;
-    let trustScore = 0;
-    let recaps = [];
-    const stageEl = document.getElementById('stage');
-    const timelineEl = document.getElementById('timeline');
-    const labelEl = document.getElementById('stageLabel');
+    var step = 0;
+    var trustScore = 0;
+    var recaps = [];
 
     function updateTimeline() {
-      timelineEl.innerHTML = scenes.map((_, i) => {
-        const cls = i < step ? 'pip done' : (i === step ? 'pip active' : 'pip');
-        return `<span class="${cls}"></span>`;
-      }).join('');
-    }
-
-    function renderIntro() {
-      document.body.className = 'theme-night';
-      labelEl.textContent = 'Intro';
-      updateTimeline();
-      stageEl.innerHTML = `
-        <div class="scene-meta">
-          <span class="clock-pill">Interactive Simulation</span>
-          <span class="trust-meter">5-Minute Experience</span>
-        </div>
-        <h1>A First Day on the Job, Start to Finish</h1>
-        <p class="narrative">Step into the shoes of a brand-new veterinary assistant starting the night before your first shift. Practice real conversations with pet parents, make decisions under pressure, and build trust in a risk-free environment.</p>
-        <div class="dialogue">
-          <div class="speaker">What You Will Practice</div>
-          Calming anxious pets and owners, clearly explaining preventive care, and balancing a busy schedule with empathy. At the end of the day, your drive home will connect your choices to real clinic outcomes.
-        </div>
-        <button class="primary-btn" onclick="startSim()">Begin Your First Day →</button>
-      `;
+      var html = "";
+      for (var i = 0; i < scenes.length; i++) {
+        var cls = i < step ? "pip done" : (i === step ? "pip active" : "pip");
+        html += '<span class="' + cls + '"></span>';
+      }
+      document.getElementById("timeline").innerHTML = html;
     }
 
     function startSim() {
@@ -432,36 +413,33 @@
     }
 
     function renderScene() {
-      const s = scenes[step];
+      var s = scenes[step];
       document.body.className = s.theme;
-      labelEl.textContent = s.label;
+      document.getElementById("stageLabel").textContent = s.label;
       updateTimeline();
-      stageEl.innerHTML = `
-        <div class="scene-meta">
-          <span class="clock-pill">${s.time}</span>
-          <span class="trust-meter">Client Trust: <strong>${trustScore} / 100</strong></span>
-        </div>
-        <h1>${s.title}</h1>
-        <p class="narrative">${s.narrative}</p>
-        <div class="dialogue">
-          <div class="speaker">${s.speaker}</div>
-          “${s.quote}”
-        </div>
-        <div class="choices">
-          ${s.choices.map((c, i) => `
-            <button class="choice-btn" id="c-${i}" onclick="pick(${i})">${c.text}</button>
-          `).join('')}
-        </div>
-        <div class="feedback" id="fb"></div>
-        <button class="primary-btn" id="nextBtn" style="display:none" onclick="nextScene()">
-          ${step === scenes.length - 1 ? 'Head Out for the Drive Home →' : 'Continue Shift →'}
-        </button>
-      `;
+
+      var choicesHtml = "";
+      for (var i = 0; i < s.choices.length; i++) {
+        choicesHtml += '<button class="choice-btn" id="c-' + i + '" onclick="pick(' + i + ')">' + s.choices[i].text + '</button>';
+      }
+
+      var nextText = (step === scenes.length - 1) ? "Head Out for the Drive Home →" : "Continue Shift →";
+      document.getElementById("stage").innerHTML =
+        '<div class="scene-meta">' +
+          '<span class="clock-pill">' + s.time + '</span>' +
+          '<span class="trust-meter">Client Trust: <strong>' + trustScore + ' / 100</strong></span>' +
+        '</div>' +
+        '<h1>' + s.title + '</h1>' +
+        '<p class="narrative">' + s.narrative + '</p>' +
+        '<div class="dialogue"><div class="speaker">' + s.speaker + '</div>"' + s.quote + '"</div>' +
+        '<div class="choices">' + choicesHtml + '</div>' +
+        '<div class="feedback" id="fb"></div>' +
+        '<button class="primary-btn" id="nextBtn" style="display:none" onclick="nextScene()">' + nextText + '</button>';
     }
 
     function pick(i) {
-      const s = scenes[step];
-      const chosen = s.choices[i];
+      var s = scenes[step];
+      var chosen = s.choices[i];
       trustScore += chosen.points;
       recaps.push({
         best: chosen.best,
@@ -469,15 +447,18 @@
         detail: chosen.recapDetail
       });
 
-      document.querySelectorAll('.choice-btn').forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === i) btn.classList.add(chosen.best ? 'picked-best' : 'picked-ok');
-      });
+      var btns = document.querySelectorAll(".choice-btn");
+      for (var idx = 0; idx < btns.length; idx++) {
+        btns[idx].disabled = true;
+        if (idx === i) {
+          btns[idx].classList.add(chosen.best ? "picked-best" : "picked-ok");
+        }
+      }
 
-      const fb = document.getElementById('fb');
-      fb.className = `feedback show ${chosen.best ? 'best' : 'ok'}`;
-      fb.innerHTML = `<strong>${chosen.best ? 'Great decision!' : 'Good reflection.'}</strong> ${chosen.feedback}`;
-      document.getElementById('nextBtn').style.display = 'inline-block';
+      var fb = document.getElementById("fb");
+      fb.className = "feedback show " + (chosen.best ? "best" : "ok");
+      fb.innerHTML = "<strong>" + (chosen.best ? "Great decision!" : "Good reflection.") + "</strong> " + chosen.feedback;
+      document.getElementById("nextBtn").style.display = "inline-block";
     }
 
     function nextScene() {
@@ -490,34 +471,43 @@
     }
 
     function renderDriveHome() {
-      document.body.className = 'theme-sunset';
-      labelEl.textContent = 'Drive Home';
+      document.body.className = "theme-sunset";
+      document.getElementById("stageLabel").textContent = "Drive Home";
       updateTimeline();
 
-      const reviewStars = trustScore >= 85 ? '5.0 ★' : (trustScore >= 60 ? '4.5 ★' : '4.0 ★');
-      const trustLabel = trustScore >= 85 ? 'High Trust' : (trustScore >= 60 ? 'Solid Start' : 'Growing');
-      const retention = trustScore >= 85 ? 'Strong' : 'Steady';
+      var reviewStars = trustScore >= 85 ? "5.0 ★" : (trustScore >= 60 ? "4.5 ★" : "4.0 ★");
+      var trustLabel = trustScore >= 85 ? "High Trust" : (trustScore >= 60 ? "Solid Start" : "Growing");
+      var retention = trustScore >= 85 ? "Strong" : "Steady";
 
-      stageEl.innerHTML = `
-        <div class="scene-meta">
-          <span class="clock-pill">5:30 PM · Golden Hour Drive Home</span>
-          <span class="trust-meter">Final Score: <strong>${trustScore} / 100</strong></span>
-        </div>
-        <h1>Nice work today.</h1>
-        <p class="narrative">The sun is dipping low as you pull out of the Pinecrest Animal Hospital parking lot. Take a breath and look back at how your first shift actually shaped the experience for pets and their people:</p>
+      var recapHtml = "";
+      for (var i = 0; i < recaps.length; i++) {
+        var r = recaps[i];
+        recapHtml +=
+          '<div class="recap-item">' +
+            '<div class="badge">' + (r.best ? "✅" : "💡") + '</div>' +
+            '<div><strong>' + r.title + '</strong><span>' + r.detail + '</span></div>' +
+          '</div>';
+      }
 
-        <div class="recap-list">
-          ${recaps.map(r => `
-            <div class="recap-item">
-              <div class="badge">${r.best ? '✅' : '💡'}</div>
-              <div>
-                <strong>${r.title}</strong>
-                <span>${r.detail}</span>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="outcomes-grid">
-          <div class="outcome-box">
-            <div class="val">${trustLabel}</div>
+      document.getElementById("stage").innerHTML =
+        '<div class="scene-meta">' +
+          '<span class="clock-pill">5:30 PM - Golden Hour Drive Home</span>' +
+          '<span class="trust-meter">Final Score: <strong>' + trustScore + ' / 100</strong></span>' +
+        '</div>' +
+        '<h1>Nice work today.</h1>' +
+        '<p class="narrative">The sun is dipping low as you pull out of the Pinecrest Animal Hospital parking lot. Take a breath and look back at how your first shift actually shaped the experience for pets and their people:</p>' +
+        '<div class="recap-list">' + recapHtml + '</div>' +
+        '<div class="outcomes-grid">' +
+          '<div class="outcome-box"><div class="val">' + trustLabel + '</div><div class="lbl">Pet Parent Trust</div></div>' +
+          '<div class="outcome-box"><div class="val">' + retention + '</div><div class="lbl">Care Acceptance</div></div>' +
+          '<div class="outcome-box"><div class="val">' + reviewStars + '</div><div class="lbl">Google Review Impact</div></div>' +
+        '</div>' +
+        '<p class="narrative" style="margin-bottom:0;">Because of how you showed up today, pets stayed calmer and their families felt heard and respected. That is what turns a first visit into a lifelong clinic family.</p>' +
+        '<div class="btn-row">' +
+          '<button class="primary-btn" onclick="startSim()">Replay First Day</button>' +
+          '<a class="secondary-btn" href="../index.html">Back to Portfolio</a>' +
+        '</div>';
+    }
+  </script>
+</body>
+</html>
