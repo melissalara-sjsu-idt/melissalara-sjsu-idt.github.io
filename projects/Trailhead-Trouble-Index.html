@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose Your Shift: Trailhead Trouble</title>
+<style>
+:root{--bg:#dfe6da;--page:#fffaf0;--ink:#26352d;--red:#b4452f;--green:#22684a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2b45;--page:#25382f;--ink:#f4efe0;--red:#ff9d86;--green:#93d8b2;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Georgia,serif}
+main{max-width:40rem;margin:auto;padding:1rem}
+.page{background:var(--page);border-radius:14px;overflow:hidden;border:5px solid #6b4226}
+svg{display:block;width:100%}
+.text{padding:.5rem 1.25rem 1.25rem}
+h1{font-size:1.5rem;color:var(--red)}
+.say{border-left:6px solid var(--green);padding-left:.8rem}
+.rule{border:3px double var(--green);border-radius:8px;padding:0 1rem;margin:1rem 0}
+button{display:block;width:100%;text-align:left;margin:.6rem 0;padding:.8rem 1rem;font:inherit;color:var(--ink);background:var(--page);border:2px solid var(--green);border-radius:10px;cursor:pointer}
+button:focus-visible,h1:focus{outline:3px solid #e08a00}
+.breathe{animation:b 3s ease-in-out infinite}.wave,.wag,.blink{transform-box:fill-box}.wave{transform-origin:top left;animation:w 4s ease-in-out infinite}.wag{transform-origin:bottom right;animation:w .5s ease-in-out infinite alternate}.blink{transform-origin:center;animation:k 4s infinite}.rain{animation:r .7s linear infinite}
+@keyframes b{50%{transform:translateY(-2px)}}@keyframes w{50%{transform:rotate(-14deg)}}@keyframes k{94%{transform:scaleY(.1)}}@keyframes r{to{transform:translate(-8px,24px)}}
+@media(prefers-reduced-motion:reduce){svg *{animation:none!important}}
+.op{animation:op 5s infinite}.cl{opacity:0;animation:cl 5s infinite}@keyframes op{0%,94%,98%,100%{opacity:1}95%,97%{opacity:0}}@keyframes cl{0%,94%,98%,100%{opacity:0}95%,97%{opacity:1}}
+button.nav{display:block;width:auto;min-width:14rem;margin:1.5rem 0 .25rem auto;text-align:center;font-weight:bold;background:#1f5f8b;color:#fff;border:0;border-radius:999px;padding:.8rem 1.75rem}
+.box{border:1px solid var(--green);border-radius:10px;padding:.2rem 1rem;margin:.9rem 0}h2{font-size:1.05rem}progress{width:100%;accent-color:#22684a}
+button.sel{background:#ffe38a;color:#1e2838;border-color:#b77900;box-shadow:0 0 0 3px #b77900}button.sel::before{content:"✓ "}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const app=document.getElementById('app');
+const person=(x,y,shirt,skin,hat,s=1)=>{const look=hat?0:shirt==='#d9534f'?1:2,hair=['#1e130f','#d9a441','#3b1f16'][look];
+return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="52" rx="20" ry="4" opacity=".25"/><g class="breathe"><path d="M-7 30v20M7 30v20" stroke="#3e4a5c" stroke-width="9" stroke-linecap="round"/><rect x="-13" y="0" width="26" height="34" rx="11" fill="${shirt}"/><path d="M-11 6l-8 18M11 6l8 18" stroke="${shirt}" stroke-width="7" stroke-linecap="round"/>${look==2?[-15,-7,3,13].map(d=>`<circle cx="${d}" cy="${Math.abs(d)>9?-25:-33}" r="10" fill="${hair}"/>`).join(''):''}<circle cy="-18" r="18" fill="${skin}"/><path d="${look==1?'M-18-20q0-22 20-18l4-6 2 8q12 5 10 17q-18-12-36-1':'M-18-20q2-19 18-19t18 19q-18-9-36 0'}" fill="${hair}"/>${[-7,7].map(e=>`<g class="op"><ellipse cx="${e}" cy="-18" rx="3" ry="4" fill="#1d140f"/><circle cx="${e+1}" cy="-19.5" r="1" fill="#fff"/></g><path class="cl" d="M${e-3}-18q3 3 6 0" stroke="#1d140f" fill="none"/>`).join('')}${look==1?'<g stroke="#2f3d55" fill="none"><circle cx="-7" cy="-18" r="5.5"/><circle cx="7" cy="-18" r="5.5"/><path d="M-2-18h4"/></g>':''}<g fill="#e8736f" opacity=".5"><circle cx="-12" cy="-11" r="3"/><circle cx="12" cy="-11" r="3"/></g><path d="M-5-9q5 5 10 0" stroke="#6b2f2a" stroke-width="1.5" fill="none"/>${hat?'<ellipse cy="-34" rx="24" ry="5" fill="#8a6236"/><path d="M-12-35q1-17 12-15q11-2 12 15z" fill="#a0743f"/><path d="M4 8l4 2-1 5-3 2-3-2-1-5z" fill="#ffd34d"/>':''}</g></g>`};
+const dog=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cy="21" rx="30" ry="4" opacity=".25"/><path class="wag" d="M-20-5q-14-2-19-16q10 8 22 8" fill="#c98a3d"/><path d="M-14 2l-6 10 3 8h5M13 3l1 17h6" stroke="#a96f2c" stroke-width="4" fill="none"/><g class="breathe"><path d="M-23-4q2-9 15-8l20 1q4-11 12-14l8 10q-4 12-12 20q-12 8-23 2q-18 4-20-11z" fill="#d49a4c"/><path d="M13-21q2-12 13-10q6 1 8 7l9 3q2 7-5 9l-10 1q-12 4-15-10z" fill="#dca659"/><path d="M19-28q-10 2-8 18q8 1 11-13z" fill="#a96f2c"/><circle cx="29" cy="-23" r="1.6" fill="#1d140f"/><ellipse cx="42" cy="-19" rx="3" ry="2.4" fill="#1d140f"/><path d="M33-13l8-1" stroke="#6b3b2a" fill="none"/><path d="M14-8q9 7 17 0" stroke="#b4452f" stroke-width="3" fill="none"/></g><path d="M-8 4l-1 16h6M7 5q6 6 4 15h6" stroke="#d49a4c" stroke-width="5" fill="none"/></g>`;
+const bear=(x,y)=>`<g transform="translate(${x} ${y})" fill="#3b2a22"><ellipse rx="17" ry="14"/><circle cy="-18" r="11"/><circle cx="-9" cy="-27" r="5"/><circle cx="9" cy="-27" r="5"/><ellipse cy="-14" rx="5" ry="4" fill="#b98a62"/></g>`;
+function art(place){
+ const storm=place==='ridge'||place==='creek';
+ let p=`<rect width="400" height="220" fill="${storm?'#7d8fa6':'#a9dcf0'}"/><circle cx="345" cy="40" r="22" fill="${storm?'#c9ced6':'#ffd94a'}"/><path d="M0 160L90 60l70 80 70-100 110 120 60-50v110H0z" fill="#8a7fb0"/><path d="M0 160q100-40 200 0t200-5v65H0z" fill="#5a9c55"/>`;
+ [25,65,375].forEach(x=>p+=`<path d="M${x} 90l-22 50h12l-18 40h56l-18-40h12z" fill="#22684a"/>`);
+ if(place==='creek')p+='<path d="M230 220q60-50 40-75h25q40 35 10 75z" fill="#4aa3d8"/>'+'<g class="breathe">'+bear(330,155)+'</g>';
+ if(place==='ridge')p+='<path d="M250 0l-25 60h20l-20 50 55-70h-22l20-40z" fill="#ffe34d"/>';
+ if(storm)for(let i=10;i<400;i+=28)p+=`<path class="rain" d="M${i} ${20+i%60}l-6 16" stroke="#dceeff" stroke-width="2"/>`;
+ if(place==='sign')p+='<path d="M305 130v60" stroke="#6b4226" stroke-width="8"/><rect x="265" y="115" width="85" height="35" rx="4" fill="#6b4226"/><text x="307" y="137" text-anchor="middle" fill="#fff" font-size="13">Eagle Trail</text>';
+ p+=person(75,160,'#8a9a5b','#c68a5e',true)+person(150,160,'#d9534f','#f3c7a0')+person(190,172,'#7b4fc4','#7a4a2e',false,.95)+dog(232,192);
+ return `<svg viewBox="0 0 400 220" role="img" aria-label="Story scene at Juniper Ridge">${p}</svg>`;
+}
+// [skill, title, art, situation, choices: best, partial, poor (each [text, feedback]), handbook, fact]
+const C='Visitor communication',P='Policy',F='Safety';
+const S=[
+[C,'The trailhead approach','sign','Ray and Dana are about to take their dog, Pepper, onto Eagle Trail, where pets are prohibited. Ray says they drove two hours for this hike.',[['Greet them, ask their plans, then explain the restriction and its purpose.','You built rapport and gave a reason, which makes compliance more likely.'],['State the rule politely, then point them to the posted regulations.','Accurate, but it offers no reason and no path forward.'],['Join them for a short stretch and raise the rule once rapport builds.','Delay lets the violation happen and makes correction harder.']],'Open with a greeting, learn the goal, then explain the rule and why.','The B.A.R.K. message used in many parks: bag waste, always leash, respect wildlife, know where you can go.'],
+[P,'“She’s my support animal”','sign','Ray says Pepper is an emotional support dog, so the pet restriction should not apply to her.',[['Explain that emotional support dogs are not service animals, and offer a pet friendly route.','Correct and respectful, with a workable alternative.'],['Ask whether she is required for a disability and what task she is trained to do.','These two questions are allowed, but he already told you her role is emotional support.'],['Ask for registration papers or a vest before making your decision.','Staff may not require documentation or special gear.']],'Trained service animals may go where visitors go. Emotional support alone does not qualify.','Under the ADA, service animals are dogs, with a separate provision for some miniature horses.'],
+[P,'The long leash','sign','On Creek Loop, another visitor has a friendly retriever on a 20 foot retractable leash.',[['Explain the six foot limit and ask them to shorten and lock the leash now.','Clear, specific and fixable on the spot.'],['Ask them to keep a close eye on the dog whenever others pass by.','This sounds kind but leaves the violation in place.'],['Issue a warning citation first and explain the regulation afterward.','Enforcement before education escalates a minor, fixable issue.']],'Pets in national park areas must be restrained on a leash of six feet or less, or otherwise confined.','Retractable leashes can let a dog reach wildlife before the owner can react.'],
+[C,'Drone at the overlook','ridge','A photographer is launching a drone. He says he is a professional and it will only take five minutes.',[['Acknowledge his goal, explain the drone ban, and ask him to land and pack it.','You respected the person while holding the rule.'],['Tell him it is prohibited and that he must leave the park immediately.','The rule is right, but removal is out of proportion.'],['Allow one short flight as long as he stays clear of people and birds.','You cannot waive a park restriction on your own.']],'Launching, landing or operating drones is generally prohibited in national parks without authorization.','The National Park Service adopted its drone restriction in 2014.'],
+[P,'A find on the trail','creek','A hiker shows you an arrowhead she picked up and asks if she can keep it for her classroom.',[['Explain it is protected, record where it was found, and report it for follow up.','This protects the object and the information around it.'],['Thank her, take it to the visitor center, and record that it was turned in.','Good intent, but record the exact spot and follow cultural resource procedures.'],['Ask her to toss it back into the brush so nobody else takes it home.','Moving it again destroys information about where it belongs.']],'Archaeological items are protected. Leave them in place when possible and document the location.','An artifact’s position can tell researchers as much as the object itself.'],
+[C,'Feeding the chipmunks','sign','A tour leader is handing trail mix to chipmunks while his group films. Several people are laughing.',[['Calmly step in, explain the harm, and invite the group to watch from a distance.','You stopped it without embarrassing anyone.'],['Wait until the group moves on, then speak to the leader privately.','Tactful, but the feeding continues while you wait.'],['Announce to the whole group that feeding wildlife can result in fines.','True, but public threats invite defensiveness.']],'Feeding wildlife is prohibited. Correct it promptly and explain the reason.','Human food can change animal behavior and lead to bites and disease exposure.'],
+[F,'Heat on the switchbacks','sign','A hiker is confused, stumbling and very hot. His friend says he just needs a short rest.',[['Call for emergency help and start cooling him right away with water and shade.','Confusion with overheating is a medical emergency.'],['Move him to shade, give small sips of water, and recheck in fifteen minutes.','Shade helps, but waiting delays urgent care.'],['Walk him slowly down to the visitor center, where there is air conditioning.','Exertion raises body heat and he could collapse.']],'Suspected heat stroke: call emergency services and cool the person while waiting.','Confusion is a key sign that separates heat stroke from milder heat illness.'],
+[F,'Lightning on the ridge','ridge','Thunder starts while you are with a group on the ridge. Vehicles are 15 minutes downhill. An open picnic shelter is 2 minutes away.',[['Lead the group downhill to the vehicles now, spread out along the trail.','You left high ground and headed for real protection.'],['Have the group crouch and spread out until there is a long quiet gap.','Crouching is a last resort and leaves them exposed.'],['Move everyone into the picnic shelter and wait thirty minutes there.','Open shelters do not protect against lightning.']],'Leave high ground. Seek a hard topped vehicle or enclosed building.','Lightning can strike about 10 miles from a storm. Wait 30 minutes after the last thunder.'],
+[F,'A cub across the creek','creek','A bear cub appears across the water. Visitors raise their phones and Pepper begins to growl.',[['Group everyone, keep Pepper close, and back away slowly the way you came.','Distance and calm reduce the risk of a defensive mother.'],['Keep everyone still and quiet until the cub wanders out of sight.','Staying put keeps you near a likely mother.'],['Have the group shout and wave so the cub runs back to its mother.','Harassing a cub can provoke a charge.']],'Assume the mother is near. Group up, leash pets and back away. Never run.','Bears can run as fast as 35 miles per hour.'],
+[P,'The incident report','sign','Back at the station, you write up the heat emergency from earlier.',[['Record times, observations, actions taken and exact quotes, without opinions.','Factual, time stamped reports hold up to review.'],['Summarize the outcome briefly and add details only if someone asks.','Memory fades and key details get lost.'],['Explain that the friend’s poor judgment caused the delay in care.','Blame and speculation weaken a report.']],'Write what you saw, heard and did, in order, as soon as possible.','A later reader should understand events without having to ask you.']];
+let i,got,max,missed;
+function ready(f){let n=app.querySelector('.text').querySelector('#nx');if(!n){add('Continue',f);n=app.querySelector('.text').lastChild;n.id='nx'}n.onclick=f}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('nav'))return;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-pressed',x===b)});b.classList.add('sel')});
+function page(place,html){
+ app.innerHTML=`<div class="page">${art(place)}<div class="text">${html}</div></div>`;
+ const t=app.querySelector('h1');t.tabIndex=-1;t.focus();scrollTo(0,0);
+}
+function add(label,fn){const b=document.createElement('button');b.textContent=label;if(/^(Start|Continue|Answer the call|Restart|Begin shift)/.test(label))b.className='nav';b.onclick=fn;app.querySelector('.text').appendChild(b)}
+const box=(t,x)=>`<div class="box">${t?`<h2>${t}</h2>`:''}${x}</div>`;
+function cover(){page('sign','<h1>Trailhead Trouble</h1>'+box('','<p>“We drove two hours for this hike.” His dog is not allowed on this trail. What you say next matters.</p>')+box('Your role','<p>New seasonal ranger at Juniper Ridge (fictional).</p>')+box('By the end, you will be able to','<ul><li>Select responses that encourage voluntary compliance</li><li>Apply pet, drone, wildlife and resource rules to field situations</li><li>Identify the safest action during heat, lightning and bear hazards</li><li>Identify what belongs in a factual incident report</li></ul>')+box('How it works','<p>10 scenarios with feedback, about 10 to 15 minutes. Follow your own agency’s current policy.</p>'));add('Start',warm)}
+function warm(){page('sign','<h1>Warm up</h1>'+box('Think of a time someone corrected you','<p>What made you willing to cooperate?</p>')+'<p id="w" aria-live="polite"></p>');
+ let next=false;[['They explained the reason','Yes. Reasons build cooperation. Look for chances to give one.'],['They warned me of the penalty','Penalties can work, but they often create resistance. Try a reason first.'],['They said it firmly','Clear matters. Adding a reason usually helps more.']].forEach(([t,f])=>add(t,()=>{app.querySelector('#w').textContent=f;if(!next){next=true;add('Continue to briefing',brief)}}))}
+function brief(){page('sign','<h1>Before your shift</h1>'+box('Keep in mind','<ul><li>Greet, listen, then explain the rule and why</li><li>Offer a lawful alternative</li><li>Life safety comes before enforcement</li><li>Radio your supervisor when unsure</li></ul>'));add('Begin shift',()=>{i=0;got={};max={};missed=[];scene()})}
+function scene(){
+ const [k,t,a,sit,ch]=S[i];
+ page(a,`<progress value="${i}" max="${S.length}"></progress><p>Scenario ${i+1} of ${S.length}</p><h1>${t}</h1>${box('The situation',`<p>${sit}</p>`)}<h2>What is your best response?</h2>`);
+ ch.map((c,n)=>[c,2-n]).sort(()=>Math.random()-.5).forEach(([c,p])=>add(c[0],()=>ready(()=>result(c,p))));
+}
+function result([text,fb],p){
+ const [k,t,a,,ch,rule,fact]=S[i];
+ got[k]=(got[k]||0)+p;max[k]=(max[k]||0)+2;if(p<2)missed.push(`<li><b>${t}:</b> ${ch[0][0]}</li>`);
+ page(a,`<h1>${['Risky choice','Partly there','Strong choice'][p]}</h1>${box('You chose',`<p>${text}</p>`)}${box('What it means',`<p>${fb}</p>`)}${p<2?box('A stronger response',`<p>${ch[0][0]}</p>`):''}${box('Ranger handbook',`<p>${rule}</p>`)}${box('Related fact',`<p>${fact}</p>`)}`);
+ add('Continue',()=>++i<S.length?scene():report());
+}
+function report(){
+ page('sign',`<h1>Your skills report</h1><ul>${Object.keys(max).map(k=>{const n=Math.round(100*got[k]/max[k]);return `<li>${k}: ${n}% (${n>=80?'ready':'review with your supervisor'})</li>`}).join('')}</ul>${missed.length?`<h2>Practice these</h2><ul>${missed.join('')}</ul>`:'<p>You chose the strongest response every time.</p>'}<h2>Sources to verify against</h2><p>36 CFR 2.1, 2.2 and 2.15. NPS drone and bear safety guidance. ADA.gov on service animals. National Weather Service lightning safety. CDC heat illness guidance. Archaeological Resources Protection Act.</p>`);
+ app.querySelector('.text').insertAdjacentHTML('beforeend',box('Field card','<ol><li><b>Greet</b> and learn the visitor’s goal</li><li><b>Explain</b> the rule and the reason</li><li><b>Offer</b> a lawful alternative</li><li><b>Protect life first</b> and call for help early</li><li><b>Record</b> facts, times and actions</li></ol>')+box('Your action plan','<p>Which will you practice before your next shift?</p>')+'<p id="a" aria-live="polite"></p>');
+ ['Explaining a rule with its reason','Recognizing heat stroke','Making lightning decisions early'].forEach(t=>add(t,()=>{app.querySelector('#a').textContent='Your goal: '+t.toLowerCase()+'. Rehearse it with a coworker and ask for feedback.'}));
+ add('Restart',cover);
+}
+cover();
+</script>
+</body>
+</html>
